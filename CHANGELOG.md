@@ -19,6 +19,10 @@ releases CI publishes to PyPI.
 - Tests: the sequence tests now run against every installed backend; Hypothesis differential tests (`tests/test_differential.py`) compare each backend with numpy, and tie-breaking is pinned.
 - No behaviour change for `backend='numpy'` (the default) or the other backends. Two pure refactors inside the numpy backend: `_subsequence_accumulate` and `_substitution_scores`.
 
+## [0.1.8] - 2026-12-23
+
+- threshold=, featurize= with block=, and records work in the facade ([#45](https://github.com/thorwhalen/equate/pull/45))
+
 ## 0.1.0 — 2026-10-30
 
 **Structured matchers, round 2** (#18; doc 12 §4, D8). All are new entries at existing seams.
