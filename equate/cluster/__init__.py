@@ -13,7 +13,7 @@ from collections import Counter, defaultdict
 from collections.abc import Mapping
 
 from equate.registry import Registry
-from equate.base import Partition
+from equate.base import Partition, _passes
 
 __all__ = [
     "clusterers",
@@ -29,18 +29,13 @@ def _edges(pairs, n, *, threshold, sense):
 
     2-tuples are unconditional edges; a 3-tuple is kept only when its score passes the
     sense-aware threshold (``s >= threshold`` for ``'maximize'``, ``s <= threshold`` for
-    ``'minimize'``). Every index is validated ``0 <= idx < n`` with a clear error (a raw
+    ``'minimize'``, up to a rounding error). Every index is validated ``0 <= idx < n`` with a clear error (a raw
     negative index would otherwise silently alias to another item).
     """
-    keep = (
-        (lambda s: s >= threshold)
-        if sense == "maximize"
-        else (lambda s: s <= threshold)
-    )
     for p in pairs:
         if len(p) == 3:
             i, j, s = p
-            if threshold is not None and not keep(s):
+            if threshold is not None and not _passes(s, threshold, sense):
                 continue
         else:
             i, j = p

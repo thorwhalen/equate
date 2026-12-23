@@ -90,7 +90,7 @@ def _passes(score, threshold, sense: Sense) -> bool:
     the threshold by a rounding error is."""
     if score is None:
         return False
-    if math.isclose(score, threshold, rel_tol=1e-12):
+    if math.isclose(score, threshold, rel_tol=1e-12, abs_tol=1e-12):
         return True
     return score >= threshold if sense == "maximize" else score <= threshold
 

@@ -50,6 +50,17 @@ def test_identical_texts_reach_a_threshold_of_one():
         assert dict(kept) == {i: i for i in range(4)}
     assert not _passes(0.999999, 1.0, "maximize") and not _passes(1e-9, 0, "minimize")
     assert not _passes(None, 0.5, "maximize")
+    assert _passes(-1e-17, 0, "maximize") and _passes(1e-17, 0, "minimize")
+
+
+@pytest.mark.parametrize("how", ["assign", "greedy", "cluster"])
+def test_identical_texts_reach_a_threshold_of_one(how):
+    texts = ["blue sky", "red apple tree", "a quick brown fox", "green tea leaf cup"]
+    found = match(texts, texts, featurize="tfidf", threshold=1.0, how=how)
+    if how == "cluster":  # the texts of the left side, then those of the right one
+        assert sorted(map(sorted, found)) == [[i, i + 4] for i in range(4)]
+    else:
+        assert dict(found) == {i: i for i in range(4)}
 
 
 def test_a_featurizer_may_return_dense_and_sparse_vectors():
@@ -135,12 +146,14 @@ PEOPLE = [
     "compare",
     [
         *("ratio", "levenshtein", "levenshtein_distance", "jaro_winkler"),
+        "phonetic",
         *("monge_elkan", "needleman_wunsch", "smith_waterman"),
     ],
 )
 def test_records_are_compared_by_their_text(compare):
-    if compare == "jaro_winkler":
-        pytest.importorskip("rapidfuzz")
+    needs = {"jaro_winkler": "rapidfuzz", "phonetic": "jellyfish"}
+    if compare in needs:
+        pytest.importorskip(needs[compare])
     left, right = PEOPLE[:2], PEOPLE[1:]
     sm = score_matrix(left, right, compare=compare)
     text = [" ".join(v for v in r.values() if v) for r in PEOPLE]
