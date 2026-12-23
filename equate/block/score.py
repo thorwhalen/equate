@@ -19,7 +19,7 @@ from equate.featurize import resolve_featurizer
 __all__ = ["score_candidates"]
 
 
-_CHUNK_SIZE = 10_000  # candidate pairs whose vectors are held in memory at once
+_CHUNK_SIZE = 1_000  # candidate pairs whose vectors are held in memory at once
 
 
 def _distinct_pairs(candidate_pairs, n_a, n_b):
@@ -59,6 +59,9 @@ def _score_candidate_vectors(A, B, candidate_pairs, featurizer):
     The scores of :func:`equate.compare.featurized`, for the candidates only.
     """
     A, B = list(A), list(B)
+    if not A or not B:  # nothing to featurize
+        empty = csr_matrix((len(A), len(B)), dtype=float)
+        return ScoreMatrix(empty, sense="maximize", row_labels=A, col_labels=B)
     featurize = resolve_featurizer(featurizer, corpus=A + B)
     X, Y = l2_normalize(featurize(A)), l2_normalize(featurize(B))
     if issparse(X):
@@ -70,6 +73,8 @@ def _score_candidate_vectors(A, B, candidate_pairs, featurizer):
     while chunk := list(islice(pairs, _CHUNK_SIZE)):
         i, j = map(list, zip(*chunk))
         x, y = X[i], Y[j]
+        if issparse(y):
+            x, y = y, x
         products = x.multiply(y) if issparse(x) else x * y
         rows += i
         cols += j

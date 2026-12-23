@@ -9,8 +9,9 @@ releases CI publishes to PyPI.
 **Options of the facade that had no effect.**
 
 - **Changed results:** `match(..., threshold=)` now drops the pairs that do not reach it (that exceed it, when minimizing) for every `how`. It was read only by `how='cluster'`, so a call that passes it may return fewer pairs. The service's `match` already did this.
-- **Changed results:** `match` and `score_matrix` with both `featurize=` and `block=` score the blocker's candidates with the featurizer. They were scored with `'ratio'`.
-- `match`, `score_matrix`, `dedupe` and `resolve` take records (mappings) with the named text comparators and with the embedders too: a record is compared by the text of its values. `'ratio'`, the default of `dedupe`, raised a `KeyError`, and the Levenshtein comparators looked at the field names only. A callable comparator or featurizer still gets the records themselves.
+- **Changed results:** `match` and `score_matrix` with both `featurize=` and `block=` score the blocker's candidates with the featurizer. They were scored with `'ratio'`. `MatchService.match` and `open_session` change with them.
+- `match`, `score_matrix`, `dedupe` and `resolve` take records (mappings) with the named text comparators, and the first two with the embedders too: a record is compared by the text of its values. `'ratio'`, the default of `dedupe`, raised a `KeyError`, and the Levenshtein and alignment comparators looked at the field names only. With these strategies a blocker given by name reads that text as well. A callable comparator, featurizer or blocker still gets the records themselves, and the set comparators (`'jaccard'`, `'overlap'`, `'containment'`) still compare field names.
+- A score that misses `threshold` by a rounding error reaches it: the cosine of two identical texts can be 0.9999999999999998.
 
 **Optional Rust backend for the sequence comparators** (#35, the pilot port).
 

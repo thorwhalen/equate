@@ -23,7 +23,7 @@ __all__ = ["match", "score_matrix", "dedupe", "resolve"]
 _TEXT_STRATEGIES = {
     *("tfidf", "sbert", "openai"),
     *("ratio", "levenshtein", "levenshtein_distance", "jaro_winkler"),
-    *("monge_elkan", "phonetic"),
+    *("monge_elkan", "phonetic", "needleman_wunsch", "smith_waterman"),
 }
 
 
@@ -54,8 +54,10 @@ def score_matrix(A, B, *, featurize=None, compare=None, block=None, sense=None):
     ``featurize`` when given, else by ``compare``, ``'ratio'`` by default); ``sense``
     defaults to the comparator's declared polarity.
 
-    Records (mappings) are scored by the text of their values, unless ``compare`` or
-    ``featurize`` is a callable: it gets the records themselves.
+    Records (mappings) are scored by the text of their values with a named strategy that
+    reads text, and a named blocker reads that text too. The set comparators
+    (``'jaccard'``, ``'overlap'``, ``'containment'``) compare the field *names* of two
+    records. A callable (``compare``, ``featurize`` or ``block``) gets the records themselves.
 
     >>> sm = score_matrix(['apple', 'kiwi'], ['kiwis', 'apples'], compare='ratio')
     >>> sm.shape, sm.sense
@@ -191,8 +193,9 @@ def dedupe(
     ``'connected_components'`` (transitive closure) or ``'correlation'``. ``sense`` defaults
     to the comparator's declared polarity — a *distance* comparator (e.g.
     ``levenshtein_distance``) uses ``'minimize'`` so *lower* scores link, a similarity uses
-    ``'maximize'``. Records (mappings) are compared by the text of their values, unless
-    ``compare`` is a callable: it gets the records themselves.
+    ``'maximize'``. Records (mappings) are compared by the text of their values with a named
+    comparator that reads text (not the set comparators, such as ``'jaccard'``: they see the
+    field names); a callable ``compare`` or ``block`` gets the records themselves.
 
     >>> from equate import dedupe
     >>> dedupe(['Jon Smith', 'Jon Smyth', 'Kate Doe'], threshold=0.8).groups()
