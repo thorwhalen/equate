@@ -84,6 +84,13 @@ Matcher = Callable[..., Iterable[tuple]]
 QuadraticMatcher = Callable[..., Any]
 
 
+def _passes(score, threshold, sense: Sense) -> bool:
+    """Whether a score is good enough: a missing one (``None``) never is."""
+    if score is None:
+        return False
+    return score >= threshold if sense == "maximize" else score <= threshold
+
+
 def scorematrix_matcher(fn):
     """Mark ``fn`` as a **ScoreMatrix-native** matcher (``Matcher(ScoreMatrix) -> pairs``).
 

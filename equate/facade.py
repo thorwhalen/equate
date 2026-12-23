@@ -7,13 +7,40 @@ swappable by one keyword (decision register D4): ``featurize=``, ``compare=``, `
 (and scored) pairs, zero config.
 """
 
-from equate.base import Matching, ScoreMatrix
+from collections.abc import Mapping
+
+from equate.base import Matching, ScoreMatrix, _passes
 from equate.compare import resolve_comparator, direct, featurized, polarity_sense
 from equate.block import resolve_blocker, score_candidates, all_pairs
+from equate.block.score import _score_candidate_vectors
+from equate.featurize import record_text
 from equate.matching import resolve_matcher, soft_match, harden
 from equate.cluster import resolve_clusterer
 
 __all__ = ["match", "score_matrix", "dedupe", "resolve"]
+
+#: the named strategies that read text, and so get a record's text
+_TEXT_STRATEGIES = {
+    *("tfidf", "sbert", "openai"),
+    *("ratio", "levenshtein", "levenshtein_distance", "jaro_winkler"),
+    *("monge_elkan", "phonetic"),
+}
+
+
+def _as_scorable(items, strategy):
+    """What ``strategy`` sees of ``items``: a record is its text for a named text strategy.
+
+    A callable gets the records themselves, and so does a strategy that is not about
+    text (``'jaccard'`` compares a mapping's keys, ``'wl'`` reads it as a graph).
+    """
+    if not isinstance(strategy, str) or strategy not in _TEXT_STRATEGIES:
+        return items
+    return [record_text(x) if isinstance(x, Mapping) else x for x in items]
+
+
+def _candidates(block, *items, scorable):
+    """The blocker's pairs: a named blocker reads what is scored, a callable the items."""
+    return resolve_blocker(block)(*(items if callable(block) else scorable))
 
 
 def score_matrix(A, B, *, featurize=None, compare=None, block=None, sense=None):
@@ -23,8 +50,12 @@ def score_matrix(A, B, *, featurize=None, compare=None, block=None, sense=None):
     and match later or repeatedly (the interactive loop re-solves from them on every edit;
     see :mod:`equate.service`). The keywords mean exactly what they mean in :func:`match`:
     the default is the TF-IDF + cosine vector route; ``compare=`` takes the direct pairwise
-    route; ``block=`` scores only the blocker's candidates into a sparse matrix; ``sense``
+    route; ``block=`` scores only the blocker's candidates into a sparse matrix (by
+    ``featurize`` when given, else by ``compare``, ``'ratio'`` by default); ``sense``
     defaults to the comparator's declared polarity.
+
+    Records (mappings) are scored by the text of their values, unless ``compare`` or
+    ``featurize`` is a callable: it gets the records themselves.
 
     >>> sm = score_matrix(['apple', 'kiwi'], ['kiwis', 'apples'], compare='ratio')
     >>> sm.shape, sm.sense
@@ -37,21 +68,24 @@ def score_matrix(A, B, *, featurize=None, compare=None, block=None, sense=None):
         )
     A = list(A)
     B = list(B)
-    comparator = (
-        resolve_comparator(compare or "ratio")
-        if (compare is not None or block is not None)
-        else None
-    )
+    if compare is None and featurize is None:
+        compare, featurize = ("ratio", None) if block is not None else (None, "tfidf")
+    comparator = None if compare is None else resolve_comparator(compare)
     if sense is None:
         sense = "maximize" if comparator is None else polarity_sense(comparator)
 
+    strategy = featurize if comparator is None else compare
+    A_, B_ = _as_scorable(A, strategy), _as_scorable(B, strategy)
     if block is not None:
-        candidates = list(resolve_blocker(block)(A, B))
-        scores = score_candidates(A, B, candidates, comparator, sense=sense).data
-    elif compare is not None:
-        scores = direct(comparator)(A, B)
+        candidates = _candidates(block, A, B, scorable=(A_, B_))
+        if comparator is None:
+            scores = _score_candidate_vectors(A_, B_, candidates, featurize).data
+        else:
+            scores = score_candidates(A_, B_, candidates, comparator).data
+    elif comparator is not None:
+        scores = direct(comparator)(A_, B_)
     else:
-        scores = featurized(featurize or "tfidf")(A, B)
+        scores = featurized(featurize)(A_, B_)
     return ScoreMatrix(scores, sense=sense, row_labels=A, col_labels=B)
 
 
@@ -77,11 +111,16 @@ def match(
       pairwise route* on the raw items.
     - **block** — ``None`` (default) scores all pairs (dense); a blocker (name/callable)
       scores only the candidate pairs into a sparse matrix, and the matcher stays sparse-aware.
+      They are scored by ``featurize`` when it is given, else by ``compare`` (``'ratio'``).
     - **sense** — ``None`` (default) reads it off the comparator's declared polarity: a
       *distance* comparator (``'dtw'``, ``'levenshtein_distance'``) is minimized, anything
       else maximized. Pass ``'maximize'`` / ``'minimize'`` to override.
     - **how** — the matcher objective: ``'assign'`` (optimal 1:1, the default),
       ``'greedy'``, ``'stable'``, or ``'soft'`` (an optimal-transport plan; ``.plan`` is set).
+      With ``'cluster'``, a :class:`~equate.base.Partition` of the pooled ``A + B``.
+    - **threshold** — the lowest score (the highest, when minimizing) a pair may have. The
+      matcher solves first; weaker pairs are then dropped. ``None`` (default) keeps every
+      pair, except with ``'cluster'``, where it means ``0.5``.
 
     Returns a ``Matching``: iterate it for ``(i, j)`` pairs, ``dict(...)`` it for a mapping,
     ``.labeled_pairs()`` for ``(A[i], B[j])``; ``.scores`` holds each matched pair's score.
@@ -115,23 +154,20 @@ def match(
             edges, n_a + len(B), threshold=thr, sense=sm.sense
         )
 
+    plan = None
     if how == "soft":
         plan = soft_match(sm)
         # harden() solves over the DENSE transport plan and knows nothing of blocking, so a
         # forced-partial plan can put mass on a hole; drop those (D11) as every other path does
         pairs = sm.drop_holes(harden(plan))
-        return Matching(
-            pairs=pairs,
-            scores=[sm.score_at(i, j) for i, j in pairs],
-            plan=plan,
-            row_labels=A,
-            col_labels=B,
-        )
-
-    pairs = list(resolve_matcher(how)(sm))
+    else:
+        pairs = list(resolve_matcher(how)(sm))
+    if threshold is not None:
+        pairs = [p for p in pairs if _passes(sm.score_at(*p), threshold, sm.sense)]
     return Matching(
         pairs=pairs,
         scores=[sm.score_at(i, j) for i, j in pairs],
+        plan=plan,
         row_labels=A,
         col_labels=B,
     )
@@ -155,7 +191,8 @@ def dedupe(
     ``'connected_components'`` (transitive closure) or ``'correlation'``. ``sense`` defaults
     to the comparator's declared polarity — a *distance* comparator (e.g.
     ``levenshtein_distance``) uses ``'minimize'`` so *lower* scores link, a similarity uses
-    ``'maximize'``.
+    ``'maximize'``. Records (mappings) are compared by the text of their values, unless
+    ``compare`` is a callable: it gets the records themselves.
 
     >>> from equate import dedupe
     >>> dedupe(['Jon Smith', 'Jon Smyth', 'Kate Doe'], threshold=0.8).groups()
@@ -165,10 +202,11 @@ def dedupe(
     comp = resolve_comparator(compare)
     if sense is None:
         sense = polarity_sense(comp)
+    A_ = _as_scorable(A, compare)
     candidates = (
-        list(resolve_blocker(block)(A)) if block is not None else list(all_pairs(A))
+        all_pairs(A) if block is None else _candidates(block, A, scorable=(A_,))
     )
-    scored = [(i, j, float(comp(A[i], A[j]))) for i, j in candidates]
+    scored = [(i, j, float(comp(A_[i], A_[j]))) for i, j in candidates]
     return resolve_clusterer(cluster)(scored, len(A), threshold=threshold, sense=sense)
 
 

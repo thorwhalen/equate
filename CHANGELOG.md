@@ -6,6 +6,12 @@ releases CI publishes to PyPI.
 
 ## Unreleased
 
+**Options of the facade that had no effect.**
+
+- **Changed results:** `match(..., threshold=)` now drops the pairs that do not reach it (that exceed it, when minimizing) for every `how`. It was read only by `how='cluster'`, so a call that passes it may return fewer pairs. The service's `match` already did this.
+- **Changed results:** `match` and `score_matrix` with both `featurize=` and `block=` score the blocker's candidates with the featurizer. They were scored with `'ratio'`.
+- `match`, `score_matrix`, `dedupe` and `resolve` take records (mappings) with the named text comparators and with the embedders too: a record is compared by the text of its values. `'ratio'`, the default of `dedupe`, raised a `KeyError`, and the Levenshtein comparators looked at the field names only. A callable comparator or featurizer still gets the records themselves.
+
 **Optional Rust backend for the sequence comparators** (#35, the pilot port).
 
 - `backend='rust'` for `dtw`, `subsequence_dtw`, `needleman_wunsch` and `smith_waterman` (and their `*_alignment` twins), from the separate `equate-rust` package (built from `rust/`, imported only on use; equate's own wheel stays pure Python). It is a drop-in for the numpy backend: same validation and errors (under `np.seterr(all='raise')` it runs the numpy kernels, so overflow raises the same `FloatingPointError`; the one difference is that numpy's overflow `RuntimeWarning` is not emitted), the same paths with ties broken identically, scores equal to the last bit in tests (the contract is 1e-12 relative). End to end on 1000 x 1000: DTW 53x (unconstrained) and 22x (10% band), Needleman-Wunsch 422x, Smith-Waterman 354x faster than numpy. The `equate-rust` wheels (Linux, macOS, Windows) are on PyPI: install them with the `rust` extra (`equate[rust]`), or build from `rust/` with `maturin`. The release workflow publishes only from an `equate-rust-v*` tag.

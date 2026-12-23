@@ -47,7 +47,7 @@ from typing import Any, Callable, Literal, Optional
 
 import numpy as np
 
-from equate.base import Explanation, Partition, ScoreMatrix
+from equate.base import Explanation, Partition, ScoreMatrix, _passes
 from equate.compare import resolve_comparator
 from equate.facade import score_matrix
 from equate.featurize.records import record_text
@@ -1145,12 +1145,6 @@ def _positive_int(x, what):
 def asdict_shallow(obj):
     """A dataclass's fields as a dict, without deep-copying (unlike ``asdict``)."""
     return {f: getattr(obj, f) for f in obj.__dataclass_fields__}
-
-
-def _passes(score, threshold, sense):
-    if score is None:
-        return False
-    return score >= threshold if sense == "maximize" else score <= threshold
 
 
 # --- JSON schemas (the SSOT the UI's Zod schemas are checked against) ----------------
