@@ -50,7 +50,7 @@ non-commercial model in a commercial context, and offer Matryoshka truncation.
   (e.g. E5’s `"query: "` / `"passage: "`) — a silent-omission footgun;
 - `truncatable_to`: Matryoshka dims the embedding can be safely truncated to.
 
-### *class* equate.featurize.TfidfFeaturizer(, ngram_range=(2, 4), lowercase=True)
+### *class* equate.featurize.TfidfFeaturizer(`*`, ngram_range=(2, 4), lowercase=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -64,7 +64,7 @@ transform texts to vectors. A fitted instance is itself a batch featurizer, so
 
 declared metadata (see equate.base.FeaturizerMeta)
 
-### *class* equate.featurize.WLFeaturizer(, iterations=3, label=None)
+### *class* equate.featurize.WLFeaturizer(`*`, iterations=3, label=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -97,13 +97,13 @@ Learn the WL-label vocabulary from `graphs`; returns `self`.
 
 Count vectors (`csr`, one row per graph), L2-normalized.
 
-### equate.featurize.char_ngrams(text, ngram_range=(2, 4), , lowercase=True)
+### equate.featurize.char_ngrams(text, ngram_range=(2, 4), `*`, lowercase=True)
 
 Character n-grams of `text` over the inclusive `ngram_range`.
 
 The whole string is padded with one leading and one trailing space (so prefixes and
-suffixes are captured), and n-grams slide over the entire padded string — they \*may
-therefore span the spaces between words\*. This is deliberate (it helps fuzzy
+suffixes are captured), and n-grams slide over the entire padded string — they *may
+therefore span the spaces between words*. This is deliberate (it helps fuzzy
 name/SKU matching) and differs from scikit-learn’s per-word `char_wb` analyzer. A
 text too short for any `n` in the range falls back to the padded string itself, so
 tiny or empty inputs still yield a (single) feature rather than an all-zero vector.
@@ -121,7 +121,7 @@ any other non-string raises `TypeError`.
 
 the featurize-stage strategy registry (name -> lazy factory)
 
-### equate.featurize.grakel_featurizer(, kernel='WeisfeilerLehman', label=None, \*\*kernel_params)
+### equate.featurize.grakel_featurizer(`*`, kernel='WeisfeilerLehman', label=None, \*\*kernel_params)
 
 A GraKeL graph kernel as a fittable featurizer — requires `equate[graph-kernels]`.
 
@@ -157,7 +157,7 @@ Text of `obj`: a mapping’s non-empty values joined by spaces, else `str(obj)`.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### equate.featurize.resolve_featurizer(spec=None, , corpus=None, \*\*config)
+### equate.featurize.resolve_featurizer(spec=None, `*`, corpus=None, \*\*config)
 
 Resolve `spec` to a ready-to-use batch featurizer.
 

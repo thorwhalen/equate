@@ -63,7 +63,7 @@ DBLP-ACM: 2616 × 2294 publications, 2224 matches (Leipzig; easy).
 * **Return type:**
   [`Benchmark`](equate.evaluate.benchmark.html.md#equate.evaluate.benchmark.Benchmark)
 
-### equate.evaluate.suites.wdc_products(, corner_cases=80, unseen=100, dev_size='large', seed=0, store=None, download=True, get=None, verify=True, profile=True)
+### equate.evaluate.suites.wdc_products(`*`, corner_cases=80, unseen=100, dev_size='large', seed=0, store=None, download=True, get=None, verify=True, profile=True)
 
 WDC Products as a two-table benchmark with its canonical train/valid/test split.
 

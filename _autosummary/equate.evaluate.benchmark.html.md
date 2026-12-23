@@ -94,7 +94,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 One (benchmark, seed) run: the scores, their context, and what they cost.
 
-### equate.evaluate.benchmark.benchmark_matcher(matcher=None, , on=('toy_names',), n_seeds=3, ratios=(0.6, 0.2, 0.2), fit=None, split='auto', ci='auto', n_boot=1000, ci_seed=0)
+### equate.evaluate.benchmark.benchmark_matcher(matcher=None, `*`, on=('toy_names',), n_seeds=3, ratios=(0.6, 0.2, 0.2), fit=None, split='auto', ci='auto', n_boot=1000, ci_seed=0)
 
 Score `matcher` on unseen-entity test splits of each benchmark in `on`.
 
@@ -142,7 +142,7 @@ A percentile interval cannot show uncertainty at a 0/1 boundary: a perfect run r
 
 name -> factory(\*\*config) returning a [`Benchmark`](#equate.evaluate.benchmark.Benchmark)
 
-### equate.evaluate.benchmark.bootstrap_ci(pred, gold, left_entities, , level=0.95, n_boot=1000, seed=0)
+### equate.evaluate.benchmark.bootstrap_ci(pred, gold, left_entities, `*`, level=0.95, n_boot=1000, seed=0)
 
 Percentile bootstrap interval of pairwise precision, recall and F1.
 

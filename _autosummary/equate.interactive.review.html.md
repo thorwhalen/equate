@@ -14,14 +14,14 @@ items for an oracle to label (active learning). An `Oracle` is any callable
 |-------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
 | [`uncertainty_sampling`](#equate.interactive.review.uncertainty_sampling)(candidate_store, \*[, n]) | Active-learning query: the `n` most uncertain items to label next.                                                                        |
 
-### equate.interactive.review.review_queue(candidate_store, , most_uncertain_first=True)
+### equate.interactive.review.review_queue(candidate_store, `*`, most_uncertain_first=True)
 
 Order the left items of a [`CandidateStore`](equate.interactive.html.md#equate.interactive.CandidateStore) for review.
 
 By default the most-uncertain items (smallest top-1/top-2 margin) come first — the
 decisions a human should look at soonest.
 
-### equate.interactive.review.uncertainty_sampling(candidate_store, , n=10)
+### equate.interactive.review.uncertainty_sampling(candidate_store, `*`, n=10)
 
 Active-learning query: the `n` most uncertain items to label next.
 

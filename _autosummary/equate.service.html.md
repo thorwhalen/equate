@@ -81,7 +81,7 @@ budget or metrics sink attaches through the `hook` argument of [`record()`](#equ
 
 Add `other`’s tiers into this ledger (a committed operation’s costs).
 
-#### record(tier, seconds, items=0, , hook=None)
+#### record(tier, seconds, items=0, `*`, hook=None)
 
 Add one call of `tier` that took `seconds` over `items` items, and tell
 `hook(tier, seconds, items)` if one is given.
@@ -90,7 +90,7 @@ Add one call of `tier` that took `seconds` over `items` items, and tell
 
 A copy, so a response never aliases the session’s live ledger.
 
-#### timed(tier, items=0, , hook=None)
+#### timed(tier, items=0, `*`, hook=None)
 
 Context manager recording the wall-clock time of its body under `tier`.
 
@@ -166,7 +166,7 @@ Every seam is a keyword argument with a working default:
   'llm')`): a less authoritative edit never overrides a more authoritative one
   (default `None`: the latest edit wins, whoever made it).
 
-#### candidates(session_id, item, , k=None)
+#### candidates(session_id, item, `*`, k=None)
 
 Item `item`’s top-k candidates (best first), with explanations.
 
@@ -195,7 +195,7 @@ one session (in this process) are serialized, so none is lost.
 * **Return type:**
   [`EditResult`](#equate.service.EditResult)
 
-#### label(session_id, item, candidate, is_match, , source='human')
+#### label(session_id, item, candidate, is_match, `*`, source='human')
 
 Record an oracle label and apply it (a match confirms, a non-match rejects).
 
@@ -205,7 +205,7 @@ uncertain item no label has decided yet (`None` when none is left).
 * **Return type:**
   [`LabelResult`](#equate.service.LabelResult)
 
-#### match(A, B, , featurize=None, compare=None, block=None, how='assign', threshold=None, sense=None)
+#### match(A, B, `*`, featurize=None, compare=None, block=None, how='assign', threshold=None, sense=None)
 
 Match two collections (stateless). Mirrors `equate.match()`.
 
@@ -229,7 +229,7 @@ forth. An item with no such candidate left is skipped.
 * **Return type:**
   [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Query`](#equate.service.Query)]
 
-#### open_session(A, B, , k=5, featurize=None, compare=None, block=None, sense=None, floor=None)
+#### open_session(A, B, `*`, k=5, featurize=None, compare=None, block=None, sense=None, floor=None)
 
 Score `A` against `B` once and open an interactive review session.
 
@@ -247,7 +247,7 @@ change the opening assignment, not just trim it. That is unlike
 * **Return type:**
   [`SessionView`](#equate.service.SessionView)
 
-#### review(session_id, , n=None, include_confirmed=True)
+#### review(session_id, `*`, n=None, include_confirmed=True)
 
 The review queue: items ordered most-uncertain first (smallest margin).
 
@@ -258,7 +258,7 @@ field-diff explanations — everything a review row needs.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-#### view(session_id, , n=None)
+#### view(session_id, `*`, n=None)
 
 The current state of a session (`n` caps the review queue length).
 
@@ -333,7 +333,7 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 What one tier (`score`, `match`, `reoptimize`, …) has cost so far.
 
-### equate.service.explain_pair(left, right, score, , field_compare='ratio')
+### equate.service.explain_pair(left, right, score, `*`, field_compare='ratio')
 
 A structured [`Explanation`](equate.base.html.md#equate.base.Explanation) of a pair: a per-field diff.
 
@@ -356,7 +356,7 @@ Generated from the dataclasses with `pydantic` (part of `equate[service]`). The 
 keeps a snapshot of the *field names* (`ui/src/schema/fields.json`) and a test on
 each side fails when the Python types and the Zod schemas drift apart.
 
-### equate.service.mk_app(service=None, , cors_origins=('http://localhost:5173', 'http://127.0.0.1:5173'), ui_dir=None, api_prefix='/api')
+### equate.service.mk_app(service=None, `*`, cors_origins=('http://localhost:5173', 'http://127.0.0.1:5173'), ui_dir=None, api_prefix='/api')
 
 Mount a [`MatchService`](#equate.service.MatchService) as an HTTP API (FastAPI, built with `qh`).
 
@@ -404,7 +404,7 @@ Text of `obj`: a mapping’s non-empty values joined by spaces, else `str(obj)`.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### equate.service.serve(, host='127.0.0.1', port=8000, service=None, ui_dir=None)
+### equate.service.serve(`*`, host='127.0.0.1', port=8000, service=None, ui_dir=None)
 
 Run the HTTP service with uvicorn (`python -m equate.service serve`).
 

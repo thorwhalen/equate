@@ -17,7 +17,7 @@ and soft-DTW couples the *elements* of two sequences
 
 Recover a hard 1:1 assignment from a transport `plan` (LAP maximizing mass).
 
-### equate.matching.soft.soft_match(scores, , sense=None, reg=0.1, a=None, b=None)
+### equate.matching.soft.soft_match(scores, `*`, sense=None, reg=0.1, a=None, b=None)
 
 Entropic optimal-transport (Sinkhorn) plan over the cost derived from `scores`.
 

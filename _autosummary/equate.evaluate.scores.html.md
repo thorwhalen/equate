@@ -33,7 +33,7 @@ The fields as a plain dict (for tables, JSON, a dataframe row).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-#### *classmethod* from_counts(, tp, n_pred, n_true)
+#### *classmethod* from_counts(`*`, tp, n_pred, n_true)
 
 Build from true-positive, predicted and gold counts.
 
@@ -43,7 +43,7 @@ set has recall 1.0 (there was nothing to find). Both empty is a perfect score.
 * **Return type:**
   [`Scores`](#equate.evaluate.scores.Scores)
 
-#### *classmethod* from_pr(precision, recall, , support=None)
+#### *classmethod* from_pr(precision, recall, `*`, support=None)
 
 Build from precision and recall; F1 is derived, so it can never disagree.
 

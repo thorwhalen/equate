@@ -15,7 +15,7 @@ matching path stays score-only; classification is opt-in.
 |------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | [`estimate_mu_em`](#equate.cluster.classify.estimate_mu_em)(comparison_vectors, \*[, ...]) | Unsupervised EM estimate of per-field m- and u-probabilities (a 2-class mixture). |
 
-### equate.cluster.classify.classify(weight, , lower, upper)
+### equate.cluster.classify.classify(weight, `*`, lower, upper)
 
 Three-way Fellegi-Sunter decision from a match `weight` and two thresholds.
 
@@ -27,7 +27,7 @@ Three-way Fellegi-Sunter decision from a match `weight` and two thresholds.
 ['match', 'possible_match', 'non_match']
 ```
 
-### equate.cluster.classify.estimate_mu_em(comparison_vectors, , iters=50, agree_threshold=0.5, eps=1e-06)
+### equate.cluster.classify.estimate_mu_em(comparison_vectors, `*`, iters=50, agree_threshold=0.5, eps=1e-06)
 
 Unsupervised EM estimate of per-field m- and u-probabilities (a 2-class mixture).
 

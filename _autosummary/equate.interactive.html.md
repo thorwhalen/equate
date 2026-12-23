@@ -40,7 +40,7 @@ Per left index `i`, its top-k `(right_index, score)` candidates, best-first.
 Iterating yields the top-1 `(i, j)` pairs, so `dict(store)` gives the greedy 1:n
 match. `row_labels` / `col_labels` name the two collections.
 
-#### *classmethod* from_scores(scores, , k=5, sense='maximize', row_labels=None, col_labels=None)
+#### *classmethod* from_scores(scores, `*`, k=5, sense='maximize', row_labels=None, col_labels=None)
 
 Build a store of each row’s top-`k` candidates from a (dense or sparse) score
 matrix.
@@ -89,7 +89,7 @@ not that many feasible assignments.
 [2.0, 4.0]
 ```
 
-### equate.interactive.reoptimize(scores, constraints=None, , sense='maximize')
+### equate.interactive.reoptimize(scores, constraints=None, `*`, sense='maximize')
 
 Re-solve the optimal 1:1 assignment honoring `constraints` (confirmed/rejected).
 
@@ -101,7 +101,7 @@ other (the same pair both confirmed and rejected, or two confirms sharing a row 
 column). This is O(one LAP): the whole point is that an edit is a cheap constrained
 re-solve, not a from-scratch recompute.
 
-### equate.interactive.review_queue(candidate_store, , most_uncertain_first=True)
+### equate.interactive.review_queue(candidate_store, `*`, most_uncertain_first=True)
 
 Order the left items of a [`CandidateStore`](#equate.interactive.CandidateStore) for review.
 
@@ -116,7 +116,7 @@ Minimum-cost assignment of `cost` with edge constraints.
 edges that must NOT. Returns `(assignment: {i: j}, total_cost)` or `None` if the
 constraints admit no valid assignment.
 
-### equate.interactive.uncertainty_sampling(candidate_store, , n=10)
+### equate.interactive.uncertainty_sampling(candidate_store, `*`, n=10)
 
 Active-learning query: the `n` most uncertain items to label next.
 

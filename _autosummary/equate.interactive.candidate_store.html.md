@@ -21,7 +21,7 @@ Per left index `i`, its top-k `(right_index, score)` candidates, best-first.
 Iterating yields the top-1 `(i, j)` pairs, so `dict(store)` gives the greedy 1:n
 match. `row_labels` / `col_labels` name the two collections.
 
-#### *classmethod* from_scores(scores, , k=5, sense='maximize', row_labels=None, col_labels=None)
+#### *classmethod* from_scores(scores, `*`, k=5, sense='maximize', row_labels=None, col_labels=None)
 
 Build a store of each row’s top-`k` candidates from a (dense or sparse) score
 matrix.

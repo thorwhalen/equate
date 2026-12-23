@@ -345,7 +345,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate._dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">require</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate._vector</span><span class="w"> </span><span class="kn">import</span> <span class="n">cosine_similarity</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">equate.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Explanation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">equate.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Explanation</span><span class="p">,</span> <span class="n">_passes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate.compare</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_comparator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate.facade</span><span class="w"> </span><span class="kn">import</span> <span class="n">score_matrix</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate.featurize</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_featurizer</span>
@@ -662,10 +662,6 @@
     <span class="p">]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_passes</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="n">bound</span><span class="p">,</span> <span class="n">sense</span><span class="p">):</span>
-    <span class="k">return</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="n">bound</span> <span class="k">if</span> <span class="n">sense</span> <span class="o">==</span> <span class="s2">"maximize"</span> <span class="k">else</span> <span class="n">score</span> <span class="o">&lt;=</span> <span class="n">bound</span>
-
-
 <div class="viewcode-block" id="complete_table">
 <a class="viewcode-back" href="../../_autosummary/equate.completion.html#equate.completion.complete_table">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">complete_table</span><span class="p">(</span>
@@ -822,7 +818,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=79d558ae"></script>
+</div><script src="../../_static/documentation_options.js?v=d0952cc8"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

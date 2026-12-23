@@ -22,13 +22,13 @@ decisions realized here are documented in `docs/research/` — start with
 
 ### Module Attributes
 
-| [`Sense`](#equate.base.Sense)            | Whether higher scores are better (`'maximize'`, a similarity) or lower scores are better (`'minimize'`, a distance/cost).               |
-|-------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
-| [`Featurizer`](#equate.base.Featurizer)       | ① Featurize — map each object to a comparable representation (batched).                                                                 |
-| [`Comparator`](#equate.base.Comparator)       | ② Compare — score how alike two representations are (higher = more alike by the canonical `'maximize'` sense).                          |
-| [`Blocker`](#equate.base.Blocker)          | yield `(i, j)` index pairs lazily, never a materialized n×m matrix.                                                                     |
-| [`Matcher`](#equate.base.Matcher)          | ③ Match — turn a score structure into matched `(i, j)` pairs.                                                                           |
-| [`QuadraticMatcher`](#equate.base.QuadraticMatcher) | align the nodes of \*\*two structured objects\*\* (graphs) — `QuadraticMatcher(G1, G2, *, node_affinity=None, seeds=None) -> Matching`. |
+| [`Sense`](#equate.base.Sense)            | Whether higher scores are better (`'maximize'`, a similarity) or lower scores are better (`'minimize'`, a distance/cost).           |
+|-------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| [`Featurizer`](#equate.base.Featurizer)       | ① Featurize — map each object to a comparable representation (batched).                                                             |
+| [`Comparator`](#equate.base.Comparator)       | ② Compare — score how alike two representations are (higher = more alike by the canonical `'maximize'` sense).                      |
+| [`Blocker`](#equate.base.Blocker)          | yield `(i, j)` index pairs lazily, never a materialized n×m matrix.                                                                 |
+| [`Matcher`](#equate.base.Matcher)          | ③ Match — turn a score structure into matched `(i, j)` pairs.                                                                       |
+| [`QuadraticMatcher`](#equate.base.QuadraticMatcher) | align the nodes of **two structured objects** (graphs) — `QuadraticMatcher(G1, G2, *, node_affinity=None, seeds=None) -> Matching`. |
 
 ### Functions
 
@@ -197,8 +197,8 @@ Return `{cluster_id: [item_index, ...]}`.
 
 ### equate.base.QuadraticMatcher
 
-align the nodes of \*\*two
-structured objects\*\* (graphs) — `QuadraticMatcher(G1, G2, *, node_affinity=None,
+align the nodes of **two
+structured objects** (graphs) — `QuadraticMatcher(G1, G2, *, node_affinity=None,
 seeds=None) -> Matching`. Unlike a flat [`Matcher`](#equate.base.Matcher) it cannot start from a
 precomputed score matrix: it produces the node scores *and* the correspondence
 jointly (the cost of `u <-> v` depends on how their neighbors match — a quadratic
@@ -229,7 +229,7 @@ Boolean dense mask, `True` exactly on stored (candidate) cells.
 A dense matrix has no holes (all `True`); a sparse one marks only the cells the
 blocker chose to score, so a matcher can drop any assignment that lands on a hole.
 
-#### *classmethod* coerce(scores, , sense=None)
+#### *classmethod* coerce(scores, `*`, sense=None)
 
 Return a `ScoreMatrix`, wrapping a raw dense/sparse `scores` if needed.
 
@@ -257,7 +257,7 @@ The negated [`dense_cost()`](#equate.base.ScoreMatrix.dense_cost), so it is `sen
 and absent cells are strictly the *lowest* value — never argmaxed, never a
 preferred edge. Real cells keep their relative order.
 
-#### drop_holes(pairs, , keep=())
+#### drop_holes(pairs, `*`, keep=())
 
 Drop any `(i, j)` landing on a non-candidate (absent) cell — the D11 filter.
 
@@ -330,7 +330,7 @@ that declares a `sense` parameter is treated as a *legacy* raw-array matcher and
 handed a pre-worst-cased dense array instead ([`ScoreMatrix.legacy_view()`](#equate.base.ScoreMatrix.legacy_view)). This
 is the seam that lets the deep contract change stay back-compatible.
 
-### equate.base.to_cost(scores, , sense='maximize')
+### equate.base.to_cost(scores, `*`, sense='maximize')
 
 Convert a score array to a **cost** array for minimization-based matchers.
 

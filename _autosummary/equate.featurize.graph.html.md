@@ -37,7 +37,7 @@ Graphs may be networkx graphs, `{node: neighbors}` mappings or adjacency matrice
 
 WL refinement rounds (the subtree depth). 3-5 is the usual range.
 
-### *class* equate.featurize.graph.WLFeaturizer(, iterations=3, label=None)
+### *class* equate.featurize.graph.WLFeaturizer(`*`, iterations=3, label=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -70,7 +70,7 @@ Learn the WL-label vocabulary from `graphs`; returns `self`.
 
 Count vectors (`csr`, one row per graph), L2-normalized.
 
-### equate.featurize.graph.grakel_featurizer(, kernel='WeisfeilerLehman', label=None, \*\*kernel_params)
+### equate.featurize.graph.grakel_featurizer(`*`, kernel='WeisfeilerLehman', label=None, \*\*kernel_params)
 
 A GraKeL graph kernel as a fittable featurizer — requires `equate[graph-kernels]`.
 

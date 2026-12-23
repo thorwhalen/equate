@@ -119,7 +119,7 @@ whitespace-insensitively.
 True
 ```
 
-### equate.fusion.fuse(groups, , trust=None, agree=None, conflict_ratio=0.5, fields=None)
+### equate.fusion.fuse(groups, `*`, trust=None, agree=None, conflict_ratio=0.5, fields=None)
 
 Fuse each aligned item’s records into one, field by field.
 

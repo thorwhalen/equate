@@ -25,6 +25,6 @@ Fit Platt scaling (logistic regression on 1-D scores) -> `P(match)`.
 Requires `equate[sklearn]`. Returns a calibrator mapping a raw score to a
 probability.
 
-### equate.compare.calibrate.threshold(t, , hard=True)
+### equate.compare.calibrate.threshold(t, `*`, hard=True)
 
 Return a calibrator: `hard` -> boolean `score >= t`; else pass the score through.

@@ -3,8 +3,8 @@
 Quadratic matchers: align the *nodes* of two graphs (network alignment).
 
 The second matcher arity (decision register D8, doc `12` §4). A flat matcher picks
-pairs from a fixed score matrix; here how well `u` matches `v` \*depends on how their
-neighbors are matched\* — a quadratic assignment problem — so the scores and the
+pairs from a fixed score matrix; here how well `u` matches `v` *depends on how their
+neighbors are matched* — a quadratic assignment problem — so the scores and the
 correspondence are produced together, from the two graphs. Each quadratic matcher builds a
 node-pair score matrix and hands it to a **flat** matcher (`extract=`, default the
 optimal LAP) for the final 1:1 correspondence.
@@ -56,7 +56,7 @@ bandwidth of the Gaussian edge-weight agreement used by `'rrwm'`.
 
 weight of the topology term vs the `node_affinity` prior (1 = topology only).
 
-### equate.matching.quadratic.align(G1, G2, , how='isorank', node_affinity=None, seeds=None, \*\*config)
+### equate.matching.quadratic.align(G1, G2, `*`, how='isorank', node_affinity=None, seeds=None, \*\*config)
 
 Align the nodes of two graphs -> a [`Matching`](equate.base.html.md#equate.base.Matching) of node pairs.
 
@@ -75,7 +75,7 @@ neighbors}` mappings or adjacency matrices.
 3
 ```
 
-### equate.matching.quadratic.final(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
+### equate.matching.quadratic.final(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
 
 Align two graphs with FINAL -> a [`Matching`](equate.base.html.md#equate.base.Matching) of node pairs.
 
@@ -90,7 +90,7 @@ gating the propagation; `**config` goes to [`final_scores()`](#equate.matching.q
 {'a': 3, 'b': 2, 'c': 1}
 ```
 
-### equate.matching.quadratic.final_scores(G1, G2, , node_affinity=None, seeds=None, attribute_similarity=None, alpha=0.8, max_iter=100, tol=1e-09, label=None)
+### equate.matching.quadratic.final_scores(G1, G2, `*`, node_affinity=None, seeds=None, attribute_similarity=None, alpha=0.8, max_iter=100, tol=1e-09, label=None)
 
 The FINAL node-pair score matrix (Zhang & Tong, KDD 2016; the FINAL-N variant).
 
@@ -102,7 +102,7 @@ normalized prior (`node_affinity`, seeds pinned as in IsoRank). Without attribut
 (`N` all ones) it reduces to IsoRank-style propagation. Returned as a
 `ScoreMatrix` (`sense='maximize'`).
 
-### equate.matching.quadratic.gw(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, alpha=0.5, \*\*gw_params)
+### equate.matching.quadratic.gw(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, alpha=0.5, \*\*gw_params)
 
 Align two graphs by Gromov-Wasserstein optimal transport — `equate[ot]` (POT).
 
@@ -114,7 +114,7 @@ node-feature cost `1 - affinity/max` weighted `1 - alpha` against the structure
 hardens it. `**gw_params` go to POT (`max_iter`, `tol_rel`, …); options that
 change POT’s return type (`log`) are refused.
 
-### equate.matching.quadratic.isorank(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
+### equate.matching.quadratic.isorank(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
 
 Align two graphs with IsoRank -> a [`Matching`](equate.base.html.md#equate.base.Matching) of node pairs.
 
@@ -130,7 +130,7 @@ correspondence (any name or callable [`equate.matching.resolve_matcher()`](equat
 (4, 1)
 ```
 
-### equate.matching.quadratic.isorank_scores(G1, G2, , node_affinity=None, seeds=None, alpha=0.8, max_iter=100, tol=1e-09, label=None)
+### equate.matching.quadratic.isorank_scores(G1, G2, `*`, node_affinity=None, seeds=None, alpha=0.8, max_iter=100, tol=1e-09, label=None)
 
 The IsoRank node-pair score matrix `R` (`n1 x n2`, sums to 1).
 
@@ -154,7 +154,7 @@ the quadratic-matcher strategy registry (name -> lazy factory)
 
 A registered name (built with `**config`) or a callable `(G1, G2, **kw) -> Matching`.
 
-### equate.matching.quadratic.rrwm(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, sigma=1.0, \*\*rrwm_params)
+### equate.matching.quadratic.rrwm(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, sigma=1.0, \*\*rrwm_params)
 
 Align two graphs with pygmtools’ RRWM — requires `equate[graph-matching]`.
 

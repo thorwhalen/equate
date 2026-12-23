@@ -17,7 +17,7 @@ matching; the output vectors are L2-normalized, so cosine similarity is a dot pr
 | [`TfidfFeaturizer`](#equate.featurize.tfidf.TfidfFeaturizer)(\*[, ngram_range, lowercase])   | Fittable char-n-gram TF-IDF featurizer producing L2-normalized sparse vectors.   |
 |--------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
 
-### *class* equate.featurize.tfidf.TfidfFeaturizer(, ngram_range=(2, 4), lowercase=True)
+### *class* equate.featurize.tfidf.TfidfFeaturizer(`*`, ngram_range=(2, 4), lowercase=True)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -31,13 +31,13 @@ transform texts to vectors. A fitted instance is itself a batch featurizer, so
 
 declared metadata (see equate.base.FeaturizerMeta)
 
-### equate.featurize.tfidf.char_ngrams(text, ngram_range=(2, 4), , lowercase=True)
+### equate.featurize.tfidf.char_ngrams(text, ngram_range=(2, 4), `*`, lowercase=True)
 
 Character n-grams of `text` over the inclusive `ngram_range`.
 
 The whole string is padded with one leading and one trailing space (so prefixes and
-suffixes are captured), and n-grams slide over the entire padded string — they \*may
-therefore span the spaces between words\*. This is deliberate (it helps fuzzy
+suffixes are captured), and n-grams slide over the entire padded string — they *may
+therefore span the spaces between words*. This is deliberate (it helps fuzzy
 name/SKU matching) and differs from scikit-learn’s per-word `char_wb` analyzer. A
 text too short for any `n` in the range falls back to the padded string itself, so
 tiny or empty inputs still yield a (single) feature rather than an all-zero vector.

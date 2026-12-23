@@ -34,7 +34,7 @@ Force edge `(i, j)` into the assignment (a user-confirmed match).
 
 Forbid edge `(i, j)` from the assignment (a user-rejected match).
 
-### equate.interactive.constraints.reoptimize(scores, constraints=None, , sense='maximize')
+### equate.interactive.constraints.reoptimize(scores, constraints=None, `*`, sense='maximize')
 
 Re-solve the optimal 1:1 assignment honoring `constraints` (confirmed/rejected).
 

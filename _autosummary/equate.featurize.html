@@ -454,8 +454,8 @@ ignored – the subtree kernel counts structure, not strength.</p>
 <span class="sig-prename descclassname"><span class="pre">equate.featurize.</span></span><span class="sig-name descname"><span class="pre">char_ngrams</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ngram_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(2,</span> <span class="pre">4)</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">lowercase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/equate/featurize/tfidf.html#char_ngrams"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#equate.featurize.char_ngrams" title="Link to this definition">¶</a></dt>
 <dd><p>Character n-grams of <code class="docutils literal notranslate"><span class="pre">text</span></code> over the inclusive <code class="docutils literal notranslate"><span class="pre">ngram_range</span></code>.</p>
 <p>The whole string is padded with one leading and one trailing space (so prefixes and
-suffixes are captured), and n-grams slide over the entire padded string — they *may
-therefore span the spaces between words*. This is deliberate (it helps fuzzy
+suffixes are captured), and n-grams slide over the entire padded string — they <em>may
+therefore span the spaces between words</em>. This is deliberate (it helps fuzzy
 name/SKU matching) and differs from scikit-learn’s per-word <code class="docutils literal notranslate"><span class="pre">char_wb</span></code> analyzer. A
 text too short for any <code class="docutils literal notranslate"><span class="pre">n</span></code> in the range falls back to the padded string itself, so
 tiny or empty inputs still yield a (single) feature rather than an all-zero vector.
@@ -654,7 +654,7 @@ half-built object that only fails later inside <code class="docutils literal not
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=79d558ae"></script>
+</div><script src="../_static/documentation_options.js?v=d0952cc8"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -9,7 +9,7 @@ recall, so it is the metric to protect (doc 02-blocking).
 | [`blocking_metrics`](#equate.block.metrics.blocking_metrics)(candidate_pairs, ...[, n_b])   | Return `{pair_completeness, reduction_ratio, pairs_quality, n_candidates}`.   |
 |--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
 
-### equate.block.metrics.blocking_metrics(candidate_pairs, true_pairs, , n_a, n_b=None)
+### equate.block.metrics.blocking_metrics(candidate_pairs, true_pairs, `*`, n_a, n_b=None)
 
 Return `{pair_completeness, reduction_ratio, pairs_quality, n_candidates}`.
 

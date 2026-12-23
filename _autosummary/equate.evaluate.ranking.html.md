@@ -30,7 +30,7 @@ figure does not depend on the input order of ties. No positives → `nan`.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### equate.evaluate.ranking.ranking_metrics(ranked, gold, , ks=(1, 5, 10))
+### equate.evaluate.ranking.ranking_metrics(ranked, gold, `*`, ks=(1, 5, 10))
 
 Recall@k, MRR and MAP for ranked candidate lists.
 
@@ -47,7 +47,7 @@ appears contributes 0.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### equate.evaluate.ranking.select_threshold(scores, y_true, , optimize='f1')
+### equate.evaluate.ranking.select_threshold(scores, y_true, `*`, optimize='f1')
 
 The score threshold (`score >= t` predicts a match) that maximises `optimize`.
 

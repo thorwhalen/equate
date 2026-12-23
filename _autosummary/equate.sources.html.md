@@ -106,7 +106,7 @@ JSON-able when the records are.
 
 The sources holding this item.
 
-### equate.sources.align_sources(sources, , compare=None, order='monotone', threshold=0.5, window=2)
+### equate.sources.align_sources(sources, `*`, compare=None, order='monotone', threshold=0.5, window=2)
 
 Align N sources of records into groups, one per item, at most one record per source.
 
@@ -151,7 +151,7 @@ Pair rows and columns of `gain` by optimal assignment, keeping positive gains.
 [(0, 1), (1, 0)]
 ```
 
-### equate.sources.monotone_order(gain, , window=2)
+### equate.sources.monotone_order(gain, `*`, window=2)
 
 Order-preserving pairing of `gain`’s rows and columns, gaps free.
 

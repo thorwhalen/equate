@@ -15,13 +15,13 @@ stages land — see the `equate-dev-add-strategy` skill.
 |----------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | [`openai_featurizer`](#equate.featurize.text.openai_featurizer)(\*[, model])  | OpenAI embeddings — requires `equate[api]` and an `OPENAI_API_KEY`.       |
 
-### equate.featurize.text.openai_featurizer(, model='text-embedding-3-small')
+### equate.featurize.text.openai_featurizer(`*`, model='text-embedding-3-small')
 
 OpenAI embeddings — requires `equate[api]` and an `OPENAI_API_KEY`.
 
 Returns a batch featurizer `texts -> embedding matrix`.
 
-### equate.featurize.text.sbert_featurizer(, model='sentence-transformers/all-MiniLM-L6-v2')
+### equate.featurize.text.sbert_featurizer(`*`, model='sentence-transformers/all-MiniLM-L6-v2')
 
 Sentence-Transformers (SBERT) embedder — requires `equate[embeddings]`.
 

@@ -12,7 +12,7 @@ worst-case — see [`equate.base.to_cost()`](equate.base.html.md#equate.base.to_
 | [`score_candidates`](#equate.block.score.score_candidates)(A, B, candidate_pairs[, ...])   | Score each candidate `(i, j)` pair with `comparator` -> a sparse ScoreMatrix.   |
 |---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
 
-### equate.block.score.score_candidates(A, B, candidate_pairs, comparator='ratio', , sense='maximize')
+### equate.block.score.score_candidates(A, B, candidate_pairs, comparator='ratio', `*`, sense='maximize')
 
 Score each candidate `(i, j)` pair with `comparator` -> a sparse ScoreMatrix.
 

@@ -317,8 +317,8 @@
 <span id="equate-matching-quadratic"></span><h1>equate.matching.quadratic<a class="headerlink" href="#module-equate.matching.quadratic" title="Link to this heading">¶</a></h1>
 <p>Quadratic matchers: align the <em>nodes</em> of two graphs (network alignment).</p>
 <p>The second matcher arity (decision register D8, doc <code class="docutils literal notranslate"><span class="pre">12</span></code> §4). A flat matcher picks
-pairs from a fixed score matrix; here how well <code class="docutils literal notranslate"><span class="pre">u</span></code> matches <code class="docutils literal notranslate"><span class="pre">v</span></code> *depends on how their
-neighbors are matched* — a quadratic assignment problem — so the scores and the
+pairs from a fixed score matrix; here how well <code class="docutils literal notranslate"><span class="pre">u</span></code> matches <code class="docutils literal notranslate"><span class="pre">v</span></code> <em>depends on how their
+neighbors are matched</em> — a quadratic assignment problem — so the scores and the
 correspondence are produced together, from the two graphs. Each quadratic matcher builds a
 node-pair score matrix and hands it to a <strong>flat</strong> matcher (<code class="docutils literal notranslate"><span class="pre">extract=</span></code>, default the
 optimal LAP) for the final 1:1 correspondence.</p>
@@ -594,7 +594,7 @@ and never changes pygmtools’ global backend.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=79d558ae"></script>
+</div><script src="../_static/documentation_options.js?v=d0952cc8"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -15,7 +15,7 @@ exactly what they are asking for.
 | [`labels_to_pairs`](#equate.evaluate.labels.labels_to_pairs)(labels)                      | Every within-cluster pair `(i, j)` with `i < j`.                                   |
 | [`pairs_to_labels`](#equate.evaluate.labels.pairs_to_labels)(pairs, \*, n)                | Cluster label per record `0..n-1` from the transitive closure of `pairs`.          |
 
-### equate.evaluate.labels.cross_pairs_to_labels(pairs, , n_a, n_b)
+### equate.evaluate.labels.cross_pairs_to_labels(pairs, `*`, n_a, n_b)
 
 Labels over `A + B` (B’s records offset by `n_a`) from two-table `(i, j)` pairs.
 
@@ -42,7 +42,7 @@ Every within-cluster pair `(i, j)` with `i < j`.
 * **Return type:**
   [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)[[`tuple`](https://docs.python.org/3/builtins/stdtypes.html#tuple)[[`int`](https://docs.python.org/3/builtins/functions.html#int), [`int`](https://docs.python.org/3/builtins/functions.html#int)]]
 
-### equate.evaluate.labels.pairs_to_labels(pairs, , n)
+### equate.evaluate.labels.pairs_to_labels(pairs, `*`, n)
 
 Cluster label per record `0..n-1` from the transitive closure of `pairs`.
 

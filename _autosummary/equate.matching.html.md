@@ -27,7 +27,7 @@ parallel [`soft_match()`](#equate.matching.soft_match) / [`harden()`](#equate.ma
 | [`isorank`](#equate.matching.isorank)(G1, G2, \*[, node_affinity, seeds, ...]) | Align two graphs with IsoRank -> a [`Matching`](equate.base.html.md#equate.base.Matching) of node pairs. |
 | [`rrwm`](#equate.matching.rrwm)(G1, G2, \*[, node_affinity, seeds, ...])    | Align two graphs with pygmtools' RRWM — requires `equate[graph-matching]`.                                                       |
 
-### equate.matching.align(G1, G2, , how='isorank', node_affinity=None, seeds=None, \*\*config)
+### equate.matching.align(G1, G2, `*`, how='isorank', node_affinity=None, seeds=None, \*\*config)
 
 Align the nodes of two graphs -> a [`Matching`](equate.base.html.md#equate.base.Matching) of node pairs.
 
@@ -46,7 +46,7 @@ neighbors}` mappings or adjacency matrices.
 3
 ```
 
-### equate.matching.greedy_matching(scores, , sense=None)
+### equate.matching.greedy_matching(scores, `*`, sense=None)
 
 Greedy 1:1: repeatedly take the best still-available `(i, j)`, removing both.
 
@@ -58,7 +58,7 @@ the stored candidate cells are considered — an absent cell is never a match.
 
 Recover a hard 1:1 assignment from a transport `plan` (LAP maximizing mass).
 
-### equate.matching.isorank(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
+### equate.matching.isorank(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
 
 Align two graphs with IsoRank -> a [`Matching`](equate.base.html.md#equate.base.Matching) of node pairs.
 
@@ -78,7 +78,7 @@ correspondence (any name or callable [`equate.matching.resolve_matcher()`](#equa
 
 the match-stage strategy registry (name -> lazy factory)
 
-### equate.matching.optimal_matching(scores, , sense=None)
+### equate.matching.optimal_matching(scores, `*`, sense=None)
 
 Globally optimal 1:1 assignment (the linear assignment problem).
 
@@ -112,7 +112,7 @@ the original is recoverable via `__wrapped__`.
 
 A registered name (built with `**config`) or a callable `(G1, G2, **kw) -> Matching`.
 
-### equate.matching.rrwm(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, sigma=1.0, \*\*rrwm_params)
+### equate.matching.rrwm(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, sigma=1.0, \*\*rrwm_params)
 
 Align two graphs with pygmtools’ RRWM — requires `equate[graph-matching]`.
 
@@ -125,7 +125,7 @@ affinity, so the rest is aligned around it; seeds are then kept as given. Graphs
 no edges and no prior fall back to a uniform node affinity. Uses the numpy backend
 and never changes pygmtools’ global backend.
 
-### equate.matching.soft_match(scores, , sense=None, reg=0.1, a=None, b=None)
+### equate.matching.soft_match(scores, `*`, sense=None, reg=0.1, a=None, b=None)
 
 Entropic optimal-transport (Sinkhorn) plan over the cost derived from `scores`.
 
@@ -134,7 +134,7 @@ Returns a dense transport-plan matrix whose rows/cols sum to the marginals `a`/`
 (uniform by default). Requires `equate[ot]` (POT). `reg` (entropic regularization)
 must be > 0 (`reg=0` divides by zero inside Sinkhorn).
 
-### equate.matching.stable_matching(scores, , sense=None)
+### equate.matching.stable_matching(scores, `*`, sense=None)
 
 Gale-Shapley stable matching (optimizes stability, not total score).
 

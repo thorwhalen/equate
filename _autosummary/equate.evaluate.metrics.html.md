@@ -39,7 +39,7 @@ averaged over records.
 * **Return type:**
   [`Scores`](equate.evaluate.scores.html.md#equate.evaluate.scores.Scores)
 
-### equate.evaluate.metrics.ceaf(pred_labels, true_labels, , variant='entity', matcher='optimal')
+### equate.evaluate.metrics.ceaf(pred_labels, true_labels, `*`, variant='entity', matcher='optimal')
 
 CEAF: score the best one-to-one alignment of predicted to true clusters.
 
@@ -58,7 +58,7 @@ private Hungarian.
 * **Return type:**
   [`Scores`](equate.evaluate.scores.html.md#equate.evaluate.scores.Scores)
 
-### equate.evaluate.metrics.cluster_metrics(pred_labels, true_labels, , backend='auto')
+### equate.evaluate.metrics.cluster_metrics(pred_labels, true_labels, `*`, backend='auto')
 
 B³ (the headline), CEAF-e, ARI, V-measure, homogeneity and completeness.
 
@@ -125,7 +125,7 @@ GMD equals the number of pairwise errors (false positives + false negatives).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### equate.evaluate.metrics.pairwise_prf(pred_pairs, true_pairs, , self_join=False)
+### equate.evaluate.metrics.pairwise_prf(pred_pairs, true_pairs, `*`, self_join=False)
 
 Pairwise precision / recall / F1 of predicted pairs against gold pairs.
 

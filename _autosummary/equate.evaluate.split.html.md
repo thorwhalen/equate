@@ -39,7 +39,7 @@ AssertionError: entity 0 appears in parts 0 and 1 — the split leaks it
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### equate.evaluate.split.entity_split(entity_ids, , ratios=(0.6, 0.2, 0.2), seed=0)
+### equate.evaluate.split.entity_split(entity_ids, `*`, ratios=(0.6, 0.2, 0.2), seed=0)
 
 Split records into train / val / test by entity, never by record or pair.
 

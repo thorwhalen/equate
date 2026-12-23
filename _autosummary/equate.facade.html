@@ -351,7 +351,9 @@ candidate pairs (self-join); the default compares all <code class="docutils lite
 <code class="docutils literal notranslate"><span class="pre">'connected_components'</span></code> (transitive closure) or <code class="docutils literal notranslate"><span class="pre">'correlation'</span></code>. <code class="docutils literal notranslate"><span class="pre">sense</span></code> defaults
 to the comparator’s declared polarity — a <em>distance</em> comparator (e.g.
 <code class="docutils literal notranslate"><span class="pre">levenshtein_distance</span></code>) uses <code class="docutils literal notranslate"><span class="pre">'minimize'</span></code> so <em>lower</em> scores link, a similarity uses
-<code class="docutils literal notranslate"><span class="pre">'maximize'</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">'maximize'</span></code>. Records (mappings) are compared by the text of their values with a named
+comparator that reads text (not the set comparators, such as <code class="docutils literal notranslate"><span class="pre">'jaccard'</span></code>: they see the
+field names); a callable <code class="docutils literal notranslate"><span class="pre">compare</span></code> or <code class="docutils literal notranslate"><span class="pre">block</span></code> gets the records themselves.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">equate</span><span class="w"> </span><span class="kn">import</span> <span class="n">dedupe</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dedupe</span><span class="p">([</span><span class="s1">'Jon Smith'</span><span class="p">,</span> <span class="s1">'Jon Smyth'</span><span class="p">,</span> <span class="s1">'Kate Doe'</span><span class="p">],</span> <span class="n">threshold</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span><span class="o">.</span><span class="n">groups</span><span class="p">()</span>
 <span class="go">{0: [0, 1], 1: [2]}</span>
@@ -367,15 +369,20 @@ to the comparator’s declared polarity — a <em>distance</em> comparator (e.g.
 <ul class="simple">
 <li><p><strong>featurize / compare</strong> — with <code class="docutils literal notranslate"><span class="pre">compare=None</span></code> (default), the <em>vector route</em>:
 featurize both sides with <code class="docutils literal notranslate"><span class="pre">featurize</span></code> (TF-IDF by default) and score by cosine.
-With a <code class="docutils literal notranslate"><span class="pre">compare</span></code> comparator (a registered name or a callable), the *direct
-pairwise route* on the raw items.</p></li>
+With a <code class="docutils literal notranslate"><span class="pre">compare</span></code> comparator (a registered name or a callable), the <em>direct
+pairwise route</em> on the raw items.</p></li>
 <li><p><strong>block</strong> — <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) scores all pairs (dense); a blocker (name/callable)
-scores only the candidate pairs into a sparse matrix, and the matcher stays sparse-aware.</p></li>
+scores only the candidate pairs into a sparse matrix, and the matcher stays sparse-aware.
+They are scored by <code class="docutils literal notranslate"><span class="pre">featurize</span></code> when it is given, else by <code class="docutils literal notranslate"><span class="pre">compare</span></code> (<code class="docutils literal notranslate"><span class="pre">'ratio'</span></code>).</p></li>
 <li><p><strong>sense</strong> — <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) reads it off the comparator’s declared polarity: a
 <em>distance</em> comparator (<code class="docutils literal notranslate"><span class="pre">'dtw'</span></code>, <code class="docutils literal notranslate"><span class="pre">'levenshtein_distance'</span></code>) is minimized, anything
 else maximized. Pass <code class="docutils literal notranslate"><span class="pre">'maximize'</span></code> / <code class="docutils literal notranslate"><span class="pre">'minimize'</span></code> to override.</p></li>
 <li><p><strong>how</strong> — the matcher objective: <code class="docutils literal notranslate"><span class="pre">'assign'</span></code> (optimal 1:1, the default),
-<code class="docutils literal notranslate"><span class="pre">'greedy'</span></code>, <code class="docutils literal notranslate"><span class="pre">'stable'</span></code>, or <code class="docutils literal notranslate"><span class="pre">'soft'</span></code> (an optimal-transport plan; <code class="docutils literal notranslate"><span class="pre">.plan</span></code> is set).</p></li>
+<code class="docutils literal notranslate"><span class="pre">'greedy'</span></code>, <code class="docutils literal notranslate"><span class="pre">'stable'</span></code>, or <code class="docutils literal notranslate"><span class="pre">'soft'</span></code> (an optimal-transport plan; <code class="docutils literal notranslate"><span class="pre">.plan</span></code> is set).
+With <code class="docutils literal notranslate"><span class="pre">'cluster'</span></code>, a <a class="reference internal" href="equate.base.html#equate.base.Partition" title="equate.base.Partition"><code class="xref py py-class docutils literal notranslate"><span class="pre">Partition</span></code></a> of the pooled <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">+</span> <span class="pre">B</span></code>.</p></li>
+<li><p><strong>threshold</strong> — the lowest score (the highest, when minimizing) a pair may have. The
+matcher solves first; weaker pairs are then dropped. <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) keeps every
+pair, except with <code class="docutils literal notranslate"><span class="pre">'cluster'</span></code>, where it means <code class="docutils literal notranslate"><span class="pre">0.5</span></code>.</p></li>
 </ul>
 <p>Returns a <code class="docutils literal notranslate"><span class="pre">Matching</span></code>: iterate it for <code class="docutils literal notranslate"><span class="pre">(i,</span> <span class="pre">j)</span></code> pairs, <code class="docutils literal notranslate"><span class="pre">dict(...)</span></code> it for a mapping,
 <code class="docutils literal notranslate"><span class="pre">.labeled_pairs()</span></code> for <code class="docutils literal notranslate"><span class="pre">(A[i],</span> <span class="pre">B[j])</span></code>; <code class="docutils literal notranslate"><span class="pre">.scores</span></code> holds each matched pair’s score.</p>
@@ -404,8 +411,13 @@ matching to n-way linkage. Accepts the same keywords as <a class="reference inte
 and match later or repeatedly (the interactive loop re-solves from them on every edit;
 see <a class="reference internal" href="equate.service.html#module-equate.service" title="equate.service"><code class="xref py py-mod docutils literal notranslate"><span class="pre">equate.service</span></code></a>). The keywords mean exactly what they mean in <a class="reference internal" href="#equate.facade.match" title="equate.facade.match"><code class="xref py py-func docutils literal notranslate"><span class="pre">match()</span></code></a>:
 the default is the TF-IDF + cosine vector route; <code class="docutils literal notranslate"><span class="pre">compare=</span></code> takes the direct pairwise
-route; <code class="docutils literal notranslate"><span class="pre">block=</span></code> scores only the blocker’s candidates into a sparse matrix; <code class="docutils literal notranslate"><span class="pre">sense</span></code>
+route; <code class="docutils literal notranslate"><span class="pre">block=</span></code> scores only the blocker’s candidates into a sparse matrix (by
+<code class="docutils literal notranslate"><span class="pre">featurize</span></code> when given, else by <code class="docutils literal notranslate"><span class="pre">compare</span></code>, <code class="docutils literal notranslate"><span class="pre">'ratio'</span></code> by default); <code class="docutils literal notranslate"><span class="pre">sense</span></code>
 defaults to the comparator’s declared polarity.</p>
+<p>Records (mappings) are scored by the text of their values with a named strategy that
+reads text, and a named blocker reads that text too. The set comparators
+(<code class="docutils literal notranslate"><span class="pre">'jaccard'</span></code>, <code class="docutils literal notranslate"><span class="pre">'overlap'</span></code>, <code class="docutils literal notranslate"><span class="pre">'containment'</span></code>) compare the field <em>names</em> of two
+records. A callable (<code class="docutils literal notranslate"><span class="pre">compare</span></code>, <code class="docutils literal notranslate"><span class="pre">featurize</span></code> or <code class="docutils literal notranslate"><span class="pre">block</span></code>) gets the records themselves.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sm</span> <span class="o">=</span> <span class="n">score_matrix</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'kiwi'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'kiwis'</span><span class="p">,</span> <span class="s1">'apples'</span><span class="p">],</span> <span class="n">compare</span><span class="o">=</span><span class="s1">'ratio'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">sm</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">sm</span><span class="o">.</span><span class="n">sense</span>
 <span class="go">((2, 2), 'maximize')</span>
@@ -482,7 +494,7 @@ defaults to the comparator’s declared polarity.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=79d558ae"></script>
+</div><script src="../_static/documentation_options.js?v=d0952cc8"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

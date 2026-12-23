@@ -50,7 +50,7 @@ The correctness-baseline blocker: every pair (dense). A self-join yields `i < j`
 [(0, 1), (0, 2), (1, 2)]
 ```
 
-### equate.block.ann_blocking(featurizer='tfidf', , k=5, ef_construction=200, m=16)
+### equate.block.ann_blocking(featurizer='tfidf', `*`, k=5, ef_construction=200, m=16)
 
 Blocker using an hnswlib approximate-NN cosine index — requires `equate[ann]`.
 
@@ -58,7 +58,7 @@ Blocker using an hnswlib approximate-NN cosine index — requires `equate[ann]`.
 
 the block-stage strategy registry (name -> lazy factory)
 
-### equate.block.blocking_metrics(candidate_pairs, true_pairs, , n_a, n_b=None)
+### equate.block.blocking_metrics(candidate_pairs, true_pairs, `*`, n_a, n_b=None)
 
 Return `{pair_completeness, reduction_ratio, pairs_quality, n_candidates}`.
 
@@ -79,7 +79,7 @@ pairs are canonicalized to unordered `(min, max)` so orientation doesn’t matte
 (0.67, 1.0)
 ```
 
-### equate.block.brute_knn_blocking(featurizer='tfidf', , k=5)
+### equate.block.brute_knn_blocking(featurizer='tfidf', `*`, k=5)
 
 Blocker: featurize both sides and emit each A-item’s top-`k` nearest B-items by
 cosine (pure numpy; exact; fine for small/medium collections). A self-join excludes
@@ -121,7 +121,7 @@ Resolve `spec` to a blocker `(A[, B]) -> Iterable[(i, j)]`.
 - a registered name (`str`) -> built via its factory (`**config` forwarded);
 - a callable -> returned as-is.
 
-### equate.block.score_candidates(A, B, candidate_pairs, comparator='ratio', , sense='maximize')
+### equate.block.score_candidates(A, B, candidate_pairs, comparator='ratio', `*`, sense='maximize')
 
 Score each candidate `(i, j)` pair with `comparator` -> a sparse ScoreMatrix.
 

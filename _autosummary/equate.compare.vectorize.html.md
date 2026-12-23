@@ -18,7 +18,7 @@ the “key” architectural move of decision register D5.
 | [`max_combiner`](#equate.compare.vectorize.max_combiner)(cv)                               | Combiner: maximum field score in a comparison vector.                                                                        |
 | [`fellegi_sunter`](#equate.compare.vectorize.fellegi_sunter)(m_probs, u_probs, \*[, eps])    | Fellegi-Sunter combiner (decision register D5): sum of per-field match weights.                                              |
 
-### equate.compare.vectorize.comparison_vector(a, b, field_comparators, , missing=0.0)
+### equate.compare.vectorize.comparison_vector(a, b, field_comparators, `*`, missing=0.0)
 
 Return `{field: comparator(a[field], b[field])}` for each field comparator.
 
@@ -35,7 +35,7 @@ comparator — many comparators (edit distance, ratio) raise on `None`. With
 0.75
 ```
 
-### equate.compare.vectorize.fellegi_sunter(m_probs, u_probs, , eps=1e-06)
+### equate.compare.vectorize.fellegi_sunter(m_probs, u_probs, `*`, eps=1e-06)
 
 Fellegi-Sunter combiner (decision register D5): sum of per-field match weights.
 

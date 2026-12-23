@@ -39,7 +39,7 @@ Each token of `a` is scored by its best match among the tokens of `b` (via the
 inner `sim`), then averaged over `a`’s tokens. Kept directional on purpose (see
 decision register D3); symmetrize only at the matcher boundary if a scalar is needed.
 
-### equate.compare.string.phonetic_match(a, b, , algorithm='metaphone')
+### equate.compare.string.phonetic_match(a, b, `*`, algorithm='metaphone')
 
 Boolean phonetic-code agreement via `jellyfish` — requires `equate[phonetic]`.
 

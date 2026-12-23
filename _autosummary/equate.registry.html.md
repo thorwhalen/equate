@@ -67,7 +67,7 @@ Sorted list of registered strategy names.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-#### register(name, factory=None, , meta=None)
+#### register(name, factory=None, `*`, meta=None)
 
 Register `factory` under `name`. Usable as a decorator or directly.
 

@@ -28,13 +28,13 @@ how='regal')` or `how='cone'`.
 | [`cone_scores`](#equate.matching.embedding_align.cone_scores)(G1, G2, \*[, node_affinity, ...])    | The CONE-Align correspondence plan (`n1 x n2`, sums to 1).                                                                             |
 | [`sinkhorn_plan`](#equate.matching.embedding_align.sinkhorn_plan)(cost, \*[, reg, max_iter, tol])    | Entropic optimal-transport plan between uniform marginals (log-domain Sinkhorn).                                                       |
 
-### equate.matching.embedding_align.cone(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
+### equate.matching.embedding_align.cone(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
 
 Align two graphs with CONE-Align -> a [`Matching`](equate.base.html.md#equate.base.Matching) of node pairs.
 
 `**config` goes to [`cone_scores()`](#equate.matching.embedding_align.cone_scores); `.plan` holds the final transport plan.
 
-### equate.matching.embedding_align.cone_scores(G1, G2, , node_affinity=None, seeds=None, dim=64, window=10, n_iter=30, reg=0.05, label=None)
+### equate.matching.embedding_align.cone_scores(G1, G2, `*`, node_affinity=None, seeds=None, dim=64, window=10, n_iter=30, reg=0.05, label=None)
 
 The CONE-Align correspondence plan (`n1 x n2`, sums to 1).
 
@@ -46,7 +46,7 @@ else from REGAL’s structural similarity. Seed rows/columns are pinned in every
 The plan’s marginals are accurate to about `1e-4` (relative): enough to rank and
 extract; [`sinkhorn_plan()`](#equate.matching.embedding_align.sinkhorn_plan) is the place for a precise plan.
 
-### equate.matching.embedding_align.regal(G1, G2, , node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
+### equate.matching.embedding_align.regal(G1, G2, `*`, node_affinity=None, seeds=None, extract='optimal', label=None, \*\*config)
 
 Align two graphs with REGAL (xNetMF embeddings) -> a [`Matching`](equate.base.html.md#equate.base.Matching).
 
@@ -59,7 +59,7 @@ Align two graphs with REGAL (xNetMF embeddings) -> a [`Matching`](equate.base.ht
 4
 ```
 
-### equate.matching.embedding_align.regal_scores(G1, G2, , node_affinity=None, max_hops=2, discount=0.1, gamma_struct=1.0, gamma_attr=1.0, dim=None, seed=0, label=None)
+### equate.matching.embedding_align.regal_scores(G1, G2, `*`, node_affinity=None, max_hops=2, discount=0.1, gamma_struct=1.0, gamma_attr=1.0, dim=None, seed=0, label=None)
 
 The REGAL node-pair score matrix `exp(-||y_u - y_v||)` (`n1 x n2`).
 
@@ -69,7 +69,7 @@ neighbourhood, plus a label mismatch term (`label=`). `dim` sets the number of
 landmarks (default `10 log2 n`); `seed` picks them reproducibly. A
 `node_affinity` prior multiplies the scores.
 
-### equate.matching.embedding_align.sinkhorn_plan(cost, , reg=0.05, max_iter=1000, tol=1e-06)
+### equate.matching.embedding_align.sinkhorn_plan(cost, `*`, reg=0.05, max_iter=1000, tol=1e-06)
 
 Entropic optimal-transport plan between uniform marginals (log-domain Sinkhorn).
 

@@ -23,7 +23,7 @@ disagreements rather than collapsing two entities on one spurious edge. The outp
 | [`correlation_clustering`](#equate.cluster.correlation_clustering)(scored_pairs, n, \*[, ...]) | Cluster `n` items to minimize disagreements (the greedy Pivot algorithm).              |
 | [`canonicalize`](#equate.cluster.canonicalize)(partition, records, \*[, policy])     | Merge each cluster of `partition` into one golden record from `records`.               |
 
-### equate.cluster.canonicalize(partition, records, , policy='most_complete')
+### equate.cluster.canonicalize(partition, records, `*`, policy='most_complete')
 
 Merge each cluster of `partition` into one golden record from `records`.
 
@@ -37,7 +37,7 @@ back to the first). Returns `{cluster_id: golden_record}`.
 the resolve/cluster strategy registry — a clusterer is
 `(scored_pairs, n, *, threshold) -> Partition`.
 
-### equate.cluster.connected_components(pairs, n, , threshold=None, sense='maximize')
+### equate.cluster.connected_components(pairs, n, `*`, threshold=None, sense='maximize')
 
 Partition `n` items into connected components of the match graph (union-find).
 
@@ -52,7 +52,7 @@ two entities). Use [`correlation_clustering()`](#equate.cluster.correlation_clus
 {0: [0, 2], 1: [1, 3], 2: [4]}
 ```
 
-### equate.cluster.correlation_clustering(scored_pairs, n, , threshold=0.0, sense='maximize')
+### equate.cluster.correlation_clustering(scored_pairs, n, `*`, threshold=0.0, sense='maximize')
 
 Cluster `n` items to minimize disagreements (the greedy Pivot algorithm).
 

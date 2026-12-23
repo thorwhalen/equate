@@ -27,7 +27,7 @@ matched items from the pool.
 * **Returns:**
   List of tuples (row_index, col_index) for matched pairs.
 
-### equate.util.hungarian_matching(similarity_matrix, , sense='maximize', cost_matrix=None)
+### equate.util.hungarian_matching(similarity_matrix, `*`, sense='maximize', cost_matrix=None)
 
 Hungarian Algorithm (Optimal Matching): Finds the optimal 1:1 assignment,
 minimizing the total cost (equivalently, maximizing the total similarity).
@@ -40,7 +40,7 @@ minimizing the total cost (equivalently, maximizing the total similarity).
 * **Returns:**
   An iterator of (row_index, col_index) tuples for matched pairs.
 
-### equate.util.kuhn_munkres_matching(similarity_matrix, , sense='maximize')
+### equate.util.kuhn_munkres_matching(similarity_matrix, `*`, sense='maximize')
 
 Kuhn-Munkres Algorithm: Another implementation of the Hungarian algorithm using
 the `networkx` package (requires the optional `equate[graph]` extra).
@@ -51,7 +51,7 @@ the `networkx` package (requires the optional `equate[graph]` extra).
 * **Returns:**
   List of tuples (row_index, col_index) for matched pairs.
 
-### equate.util.match_greedily(keys, values, , score_func=None, minimum_score=-inf)
+### equate.util.match_greedily(keys, values, `*`, score_func=None, minimum_score=-inf)
 
 Generates the best (key, value) matches of each key of keys with a value of
 values. The score_func is used to gauge the strength of a match. If not provided,
@@ -97,7 +97,7 @@ Legacy grub-backed TF-IDF featurizer (requires the optional `equate[grub]`
 extra). The default text featurizer is now equate’s pure numpy/scipy char-n-gram
 TF-IDF — see [`equate.featurize.mk_tfidf()`](equate.featurize.html.md#equate.featurize.mk_tfidf).
 
-### equate.util.similarity_matrix(keys, values, , obj_to_vect=None, similarity_func=None)
+### equate.util.similarity_matrix(keys, values, `*`, obj_to_vect=None, similarity_func=None)
 
 Return a matrix of the similarity of the keys to the values.
 
@@ -116,7 +116,7 @@ a registered name resolved via `equate.featurize.resolve_featurizer`), and
 [[0.32, 0.42, 0.01, 0.0], [0.04, 0.35, 0.01, 0.02], [0.03, 0.04, 0.02, 0.44]]
 ```
 
-### equate.util.stable_marriage_matching(similarity_matrix, , sense='maximize')
+### equate.util.stable_marriage_matching(similarity_matrix, `*`, sense='maximize')
 
 Stable Marriage Problem (Gale-Shapley Algorithm):
 Solves the stable marriage problem, ensuring a stable matching. Note this

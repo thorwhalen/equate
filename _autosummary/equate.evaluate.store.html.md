@@ -69,7 +69,7 @@ The default benchmark cache: a [`FileStore`](#equate.evaluate.store.FileStore) o
 * **Return type:**
   [`FileStore`](#equate.evaluate.store.FileStore)
 
-### equate.evaluate.store.fetch(key, source, , store=None, download=True, get=None)
+### equate.evaluate.store.fetch(key, source, `*`, store=None, download=True, get=None)
 
 The bytes of `source`, from `store` if cached, else downloaded and cached.
 
@@ -83,7 +83,7 @@ bytes` is the downloader (default [`http_get()`](#equate.evaluate.store.http_get
 * **Return type:**
   [`bytes`](https://docs.python.org/3/builtins/stdtypes.html#bytes)
 
-### equate.evaluate.store.http_get(url, , timeout=120)
+### equate.evaluate.store.http_get(url, `*`, timeout=120)
 
 Download `url` (stdlib `urllib`) and return its bytes.
 

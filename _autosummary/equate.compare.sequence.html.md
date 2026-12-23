@@ -76,7 +76,7 @@ for a domain matrix (BLOSUM, keyboard distance, token similarity, …).
 
 soft-DTW temperature (`gamma -> 0` recovers hard DTW).
 
-### equate.compare.sequence.dtw(a, b, , window=0.1, local_cost=None, backend='numpy')
+### equate.compare.sequence.dtw(a, b, `*`, window=0.1, local_cost=None, backend='numpy')
 
 DTW distance (lower = more alike) — the score of [`dtw_alignment()`](#equate.compare.sequence.dtw_alignment).
 
@@ -87,7 +87,7 @@ DTW distance (lower = more alike) — the score of [`dtw_alignment()`](#equate.c
 1.7320508075688772
 ```
 
-### equate.compare.sequence.dtw_alignment(a, b, , window=0.1, local_cost=None, backend='numpy')
+### equate.compare.sequence.dtw_alignment(a, b, `*`, window=0.1, local_cost=None, backend='numpy')
 
 Banded exact DTW between `a` and `b` -> [`Alignment`](equate.base.html.md#equate.base.Alignment).
 
@@ -108,7 +108,7 @@ path.
 
 Global alignment score (higher = more alike) — see [`needleman_wunsch_alignment()`](#equate.compare.sequence.needleman_wunsch_alignment).
 
-### equate.compare.sequence.needleman_wunsch_alignment(a, b, , substitution=None, match=1.0, mismatch=-1.0, gap=-1.0, backend='numpy')
+### equate.compare.sequence.needleman_wunsch_alignment(a, b, `*`, substitution=None, match=1.0, mismatch=-1.0, gap=-1.0, backend='numpy')
 
 Global (Needleman-Wunsch) alignment of two symbolic sequences -> `Alignment`.
 
@@ -125,7 +125,7 @@ the summed `substitution(x, y)` (default `match`/`mismatch`) plus a linear
 
 Local alignment score (higher = more alike) — see [`smith_waterman_alignment()`](#equate.compare.sequence.smith_waterman_alignment).
 
-### equate.compare.sequence.smith_waterman_alignment(a, b, , substitution=None, match=1.0, mismatch=-1.0, gap=-1.0, backend='numpy')
+### equate.compare.sequence.smith_waterman_alignment(a, b, `*`, substitution=None, match=1.0, mismatch=-1.0, gap=-1.0, backend='numpy')
 
 Local (Smith-Waterman) alignment -> `Alignment` of the best-matching fragments.
 
@@ -138,7 +138,7 @@ highest-scoring aligned *sub-regions* count; the path covers just that fragment 
 (3.0, ((2, 1), (3, 2), (4, 3)))
 ```
 
-### equate.compare.sequence.soft_dtw(a, b, , gamma=1.0, backend='numpy')
+### equate.compare.sequence.soft_dtw(a, b, `*`, gamma=1.0, backend='numpy')
 
 Soft-DTW discrepancy (Cuturi & Blondel 2017) with temperature `gamma`.
 
@@ -155,7 +155,7 @@ recovers (squared) DTW. `backend='tslearn'` (`equate[timeseries]`) uses
 True
 ```
 
-### equate.compare.sequence.soft_dtw_alignment(a, b, , gamma=1.0)
+### equate.compare.sequence.soft_dtw_alignment(a, b, `*`, gamma=1.0)
 
 The soft-DTW **expected alignment** of `a` and `b`: an `n x m` soft plan.
 
@@ -172,11 +172,11 @@ there). Same squared-Euclidean steps as [`soft_dtw()`](#equate.compare.sequence.
 [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
 ```
 
-### equate.compare.sequence.subsequence_dtw(query, series, , local_cost=None, backend='numpy')
+### equate.compare.sequence.subsequence_dtw(query, series, `*`, local_cost=None, backend='numpy')
 
 Subsequence-DTW distance of `query` within `series` (directional).
 
-### equate.compare.sequence.subsequence_dtw_alignment(query, series, , local_cost=None, backend='numpy')
+### equate.compare.sequence.subsequence_dtw_alignment(query, series, `*`, local_cost=None, backend='numpy')
 
 Best match of `query` inside any sub-span of `series` -> `Alignment`.
 

@@ -96,7 +96,7 @@ sequence of cells, not a string.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### equate.completion.complete_table(target, source, , on=None, columns=None, key_compare='containment', min_key_score=0.5, row_compare='ratio', how='best', min_row_score=0.9)
+### equate.completion.complete_table(target, source, `*`, on=None, columns=None, key_compare='containment', min_key_score=0.5, row_compare='ratio', how='best', min_row_score=0.9)
 
 Fill `target`’s missing cells from `source`.
 
@@ -120,7 +120,7 @@ Fill `target`’s missing cells from `source`.
 * **Return type:**
   [`Completion`](#equate.completion.Completion)
 
-### equate.completion.find_join_keys(left, right, , compare='containment', k=1, min_score=0.5)
+### equate.completion.find_join_keys(left, right, `*`, compare='containment', k=1, min_score=0.5)
 
 Columns of `right` that `left`’s columns could be joined on, best first.
 
@@ -134,7 +134,7 @@ distinct values (a real key over a low-cardinality column), then to column order
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)
 
-### equate.completion.find_near_duplicate_columns(table, , compare='jaccard', threshold=0.9)
+### equate.completion.find_near_duplicate_columns(table, `*`, compare='jaccard', threshold=0.9)
 
 Pairs of columns of one table whose value sets are near-identical.
 
@@ -156,7 +156,7 @@ matched items from the pool.
 * **Returns:**
   List of tuples (row_index, col_index) for matched pairs.
 
-### equate.completion.hungarian_matching(similarity_matrix, , sense='maximize', cost_matrix=None)
+### equate.completion.hungarian_matching(similarity_matrix, `*`, sense='maximize', cost_matrix=None)
 
 Hungarian Algorithm (Optimal Matching): Finds the optimal 1:1 assignment,
 minimizing the total cost (equivalently, maximizing the total similarity).
@@ -169,7 +169,7 @@ minimizing the total cost (equivalently, maximizing the total similarity).
 * **Returns:**
   An iterator of (row_index, col_index) tuples for matched pairs.
 
-### equate.completion.kuhn_munkres_matching(similarity_matrix, , sense='maximize')
+### equate.completion.kuhn_munkres_matching(similarity_matrix, `*`, sense='maximize')
 
 Kuhn-Munkres Algorithm: Another implementation of the Hungarian algorithm using
 the `networkx` package (requires the optional `equate[graph]` extra).
@@ -214,7 +214,7 @@ embeddings.
 [[0.54, 0.38, 0.0, 0.0], [0.0, 0.33, 0.0, 0.0], [0.0, 0.0, 0.0, 0.41]]
 ```
 
-### equate.completion.stable_marriage_matching(similarity_matrix, , sense='maximize')
+### equate.completion.stable_marriage_matching(similarity_matrix, `*`, sense='maximize')
 
 Stable Marriage Problem (Gale-Shapley Algorithm):
 Solves the stable marriage problem, ensuring a stable matching. Note this

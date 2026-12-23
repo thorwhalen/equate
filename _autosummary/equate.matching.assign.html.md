@@ -15,7 +15,7 @@ solver instead of densifying. All route similarity→cost through the `to_cost` 
 | [`greedy_matching`](#equate.matching.assign.greedy_matching)(scores, \*[, sense])    | Greedy 1:1: repeatedly take the best still-available `(i, j)`, removing both. |
 | [`stable_matching`](#equate.matching.assign.stable_matching)(scores, \*[, sense])    | Gale-Shapley stable matching (optimizes stability, not total score).          |
 
-### equate.matching.assign.greedy_matching(scores, , sense=None)
+### equate.matching.assign.greedy_matching(scores, `*`, sense=None)
 
 Greedy 1:1: repeatedly take the best still-available `(i, j)`, removing both.
 
@@ -23,7 +23,7 @@ Order-dependent and not globally optimal, but fast. Iterates
 [`stored_entries()`](equate.base.html.md#equate.base.ScoreMatrix.stored_entries), so for a sparse (blocked) matrix only
 the stored candidate cells are considered — an absent cell is never a match.
 
-### equate.matching.assign.optimal_matching(scores, , sense=None)
+### equate.matching.assign.optimal_matching(scores, `*`, sense=None)
 
 Globally optimal 1:1 assignment (the linear assignment problem).
 
@@ -37,7 +37,7 @@ yields no matches. Densifying the cost is a correctness stopgap; a non-densifyin
 sparse LAP is a future optimization (scipy’s sparse solver silently drops
 explicitly-stored zero-score candidates, so it is not used here).
 
-### equate.matching.assign.stable_matching(scores, , sense=None)
+### equate.matching.assign.stable_matching(scores, `*`, sense=None)
 
 Gale-Shapley stable matching (optimizes stability, not total score).
 

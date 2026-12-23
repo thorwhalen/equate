@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-25T15:00:01Z",
+  "built_at": "2026-12-23T19:25:07Z",
   "package": {
     "name": "equate",
-    "version": "0.1.6",
+    "version": "0.1.7",
     "display_name": "equate",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "3ec613a8b861280f21b973fdc8c1b70e4e5790a3",
-    "short_commit": "3ec613a",
+    "commit": "94dd090f99ed399a0164ded24c03e4fda01c0c5e",
+    "short_commit": "94dd090",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/equate",
-    "commit_url": "https://github.com/thorwhalen/equate/commit/3ec613a8b861280f21b973fdc8c1b70e4e5790a3",
+    "commit_url": "https://github.com/thorwhalen/equate/commit/94dd090f99ed399a0164ded24c03e4fda01c0c5e",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/equate",
-    "sha": "3ec613a8b861280f21b973fdc8c1b70e4e5790a3",
+    "sha": "94dd090f99ed399a0164ded24c03e4fda01c0c5e",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "45639865218",
-    "run_url": "https://github.com/thorwhalen/equate/actions/runs/45639865218",
+    "run_id": "51417997306",
+    "run_url": "https://github.com/thorwhalen/equate/actions/runs/51417997306",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.25",
+    "epythet": "0.2.32",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.7",
+    "latest": "0.1.8",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/equate && cd equate\ngit checkout 3ec613a8b861280f21b973fdc8c1b70e4e5790a3\npip install \"epythet==0.2.25\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/equate && cd equate\ngit checkout 94dd090f99ed399a0164ded24c03e4fda01c0c5e\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install equate` gives newer code than these docs describe."
+      "The documented version (0.1.7) is behind the latest release on PyPI (0.1.8): `pip install equate` gives newer code than these docs describe."
     ]
   }
 }

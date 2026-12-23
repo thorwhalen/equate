@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-25 15:00 UTC** from commit <a href="https://github.com/thorwhalen/equate/commit/3ec613a8b861280f21b973fdc8c1b70e4e5790a3"><code>3ec613a</code></a> on branch <code>master</code>, for **equate 0.1.6** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 19:25 UTC** from commit <a href="https://github.com/thorwhalen/equate/commit/94dd090f99ed399a0164ded24c03e4fda01c0c5e"><code>94dd090</code></a> on branch <code>master</code>, for **equate 0.1.7** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.6) is behind the latest release on PyPI (0.1.7): `pip install equate` gives newer code than these docs describe.
+- The documented version (0.1.7) is behind the latest release on PyPI (0.1.8): `pip install equate` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/thorwhalen/equate/commit/3ec613a8b861280f21b973fdc8c1b70e4e5790a3"><code>3ec613a8b861280f21b973fdc8c1b70e4e5790a3</code></a> |
+| Commit | <a href="https://github.com/thorwhalen/equate/commit/94dd090f99ed399a0164ded24c03e4fda01c0c5e"><code>94dd090f99ed399a0164ded24c03e4fda01c0c5e</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,15 +28,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>thorwhalen/equate</code> |
-| Run | <a href="https://github.com/thorwhalen/equate/actions/runs/45639865218">45639865218</a> |
+| Run | <a href="https://github.com/thorwhalen/equate/actions/runs/51417997306">51417997306</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>3ec613a8b861280f21b973fdc8c1b70e4e5790a3</code> (in the history of the built commit) |
+| Event commit | <code>94dd090f99ed399a0164ded24c03e4fda01c0c5e</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.25 |
+| epythet | 0.2.32 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/equate/0.1.7/">0.1.7</a>, newer than the documented version (0.1.6).
+Latest release: <a href="https://pypi.org/project/equate/0.1.8/">0.1.8</a>, newer than the documented version (0.1.7).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/equate && cd equate
-git checkout 3ec613a8b861280f21b973fdc8c1b70e4e5790a3
-pip install "epythet==0.2.25"
+git checkout 94dd090f99ed399a0164ded24c03e4fda01c0c5e
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

@@ -21,7 +21,7 @@ is the setting [`benchmark_matcher()`](equate.evaluate.html.md#equate.evaluate.b
 | [`difficulty_profile`](#equate.evaluate.difficulty.difficulty_profile)(a, b, gold)                    | `{'linearity', 'level', 'base_rate', 'n_a', 'n_b', 'n_gold'}` for a matching task.                            |
 | [`difficulty_label`](#equate.evaluate.difficulty.difficulty_label)(lin, \*[, easy_at, moderate_at]) | `'easy'` / `'moderate'` / `'hard'` from a [`linearity()`](#equate.evaluate.difficulty.linearity) value. |
 
-### equate.evaluate.difficulty.difficulty_label(lin, , easy_at=0.9, moderate_at=0.7)
+### equate.evaluate.difficulty.difficulty_label(lin, `*`, easy_at=0.9, moderate_at=0.7)
 
 `'easy'` / `'moderate'` / `'hard'` from a [`linearity()`](#equate.evaluate.difficulty.linearity) value.
 
@@ -35,7 +35,7 @@ is the setting [`benchmark_matcher()`](equate.evaluate.html.md#equate.evaluate.b
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### equate.evaluate.difficulty.linearity(a, b, gold, , max_pairs=10000000)
+### equate.evaluate.difficulty.linearity(a, b, gold, `*`, max_pairs=10000000)
 
 Best pairwise F1 of a single threshold on TF-IDF cosine similarity over `a × b`.
 

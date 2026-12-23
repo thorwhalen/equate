@@ -314,13 +314,40 @@
 <span class="sd">(and scored) pairs, zero config.</span>
 <span class="sd">"""</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">equate.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matching</span><span class="p">,</span> <span class="n">ScoreMatrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">equate.base</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matching</span><span class="p">,</span> <span class="n">ScoreMatrix</span><span class="p">,</span> <span class="n">_passes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate.compare</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_comparator</span><span class="p">,</span> <span class="n">direct</span><span class="p">,</span> <span class="n">featurized</span><span class="p">,</span> <span class="n">polarity_sense</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate.block</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_blocker</span><span class="p">,</span> <span class="n">score_candidates</span><span class="p">,</span> <span class="n">all_pairs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">equate.block.score</span><span class="w"> </span><span class="kn">import</span> <span class="n">_score_candidate_vectors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">equate.featurize</span><span class="w"> </span><span class="kn">import</span> <span class="n">record_text</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate.matching</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_matcher</span><span class="p">,</span> <span class="n">soft_match</span><span class="p">,</span> <span class="n">harden</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">equate.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_clusterer</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"match"</span><span class="p">,</span> <span class="s2">"score_matrix"</span><span class="p">,</span> <span class="s2">"dedupe"</span><span class="p">,</span> <span class="s2">"resolve"</span><span class="p">]</span>
+
+<span class="c1">#: the named strategies that read text, and so get a record's text</span>
+<span class="n">_TEXT_STRATEGIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="o">*</span><span class="p">(</span><span class="s2">"tfidf"</span><span class="p">,</span> <span class="s2">"sbert"</span><span class="p">,</span> <span class="s2">"openai"</span><span class="p">),</span>
+    <span class="o">*</span><span class="p">(</span><span class="s2">"ratio"</span><span class="p">,</span> <span class="s2">"levenshtein"</span><span class="p">,</span> <span class="s2">"levenshtein_distance"</span><span class="p">,</span> <span class="s2">"jaro_winkler"</span><span class="p">),</span>
+    <span class="o">*</span><span class="p">(</span><span class="s2">"monge_elkan"</span><span class="p">,</span> <span class="s2">"phonetic"</span><span class="p">,</span> <span class="s2">"needleman_wunsch"</span><span class="p">,</span> <span class="s2">"smith_waterman"</span><span class="p">),</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_scorable</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">strategy</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""What ``strategy`` sees of ``items``: a record is its text for a named text strategy.</span>
+
+<span class="sd">    A callable gets the records themselves, and so does a strategy that is not about</span>
+<span class="sd">    text (``'jaccard'`` compares a mapping's keys, ``'wl'`` reads it as a graph).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">strategy</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="n">strategy</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_TEXT_STRATEGIES</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">items</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">record_text</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_candidates</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="o">*</span><span class="n">items</span><span class="p">,</span> <span class="n">scorable</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The blocker's pairs: a named blocker reads what is scored, a callable the items."""</span>
+    <span class="k">return</span> <span class="n">resolve_blocker</span><span class="p">(</span><span class="n">block</span><span class="p">)(</span><span class="o">*</span><span class="p">(</span><span class="n">items</span> <span class="k">if</span> <span class="nb">callable</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="k">else</span> <span class="n">scorable</span><span class="p">))</span>
 
 
 <div class="viewcode-block" id="score_matrix">
@@ -332,8 +359,14 @@
 <span class="sd">    and match later or repeatedly (the interactive loop re-solves from them on every edit;</span>
 <span class="sd">    see :mod:`equate.service`). The keywords mean exactly what they mean in :func:`match`:</span>
 <span class="sd">    the default is the TF-IDF + cosine vector route; ``compare=`` takes the direct pairwise</span>
-<span class="sd">    route; ``block=`` scores only the blocker's candidates into a sparse matrix; ``sense``</span>
+<span class="sd">    route; ``block=`` scores only the blocker's candidates into a sparse matrix (by</span>
+<span class="sd">    ``featurize`` when given, else by ``compare``, ``'ratio'`` by default); ``sense``</span>
 <span class="sd">    defaults to the comparator's declared polarity.</span>
+
+<span class="sd">    Records (mappings) are scored by the text of their values with a named strategy that</span>
+<span class="sd">    reads text, and a named blocker reads that text too. The set comparators</span>
+<span class="sd">    (``'jaccard'``, ``'overlap'``, ``'containment'``) compare the field *names* of two</span>
+<span class="sd">    records. A callable (``compare``, ``featurize`` or ``block``) gets the records themselves.</span>
 
 <span class="sd">    &gt;&gt;&gt; sm = score_matrix(['apple', 'kiwi'], ['kiwis', 'apples'], compare='ratio')</span>
 <span class="sd">    &gt;&gt;&gt; sm.shape, sm.sense</span>
@@ -346,21 +379,24 @@
         <span class="p">)</span>
     <span class="n">A</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
     <span class="n">B</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
-    <span class="n">comparator</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">resolve_comparator</span><span class="p">(</span><span class="n">compare</span> <span class="ow">or</span> <span class="s2">"ratio"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">compare</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="k">else</span> <span class="kc">None</span>
-    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">compare</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">featurize</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">compare</span><span class="p">,</span> <span class="n">featurize</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ratio"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"tfidf"</span><span class="p">)</span>
+    <span class="n">comparator</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">compare</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">resolve_comparator</span><span class="p">(</span><span class="n">compare</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">sense</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">sense</span> <span class="o">=</span> <span class="s2">"maximize"</span> <span class="k">if</span> <span class="n">comparator</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">polarity_sense</span><span class="p">(</span><span class="n">comparator</span><span class="p">)</span>
 
+    <span class="n">strategy</span> <span class="o">=</span> <span class="n">featurize</span> <span class="k">if</span> <span class="n">comparator</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">compare</span>
+    <span class="n">A_</span><span class="p">,</span> <span class="n">B_</span> <span class="o">=</span> <span class="n">_as_scorable</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">strategy</span><span class="p">),</span> <span class="n">_as_scorable</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">strategy</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">candidates</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">resolve_blocker</span><span class="p">(</span><span class="n">block</span><span class="p">)(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">))</span>
-        <span class="n">scores</span> <span class="o">=</span> <span class="n">score_candidates</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">comparator</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="n">sense</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
-    <span class="k">elif</span> <span class="n">compare</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">scores</span> <span class="o">=</span> <span class="n">direct</span><span class="p">(</span><span class="n">comparator</span><span class="p">)(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+        <span class="n">candidates</span> <span class="o">=</span> <span class="n">_candidates</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">scorable</span><span class="o">=</span><span class="p">(</span><span class="n">A_</span><span class="p">,</span> <span class="n">B_</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">comparator</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="n">_score_candidate_vectors</span><span class="p">(</span><span class="n">A_</span><span class="p">,</span> <span class="n">B_</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">featurize</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">scores</span> <span class="o">=</span> <span class="n">score_candidates</span><span class="p">(</span><span class="n">A_</span><span class="p">,</span> <span class="n">B_</span><span class="p">,</span> <span class="n">candidates</span><span class="p">,</span> <span class="n">comparator</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
+    <span class="k">elif</span> <span class="n">comparator</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">direct</span><span class="p">(</span><span class="n">comparator</span><span class="p">)(</span><span class="n">A_</span><span class="p">,</span> <span class="n">B_</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">scores</span> <span class="o">=</span> <span class="n">featurized</span><span class="p">(</span><span class="n">featurize</span> <span class="ow">or</span> <span class="s2">"tfidf"</span><span class="p">)(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">featurized</span><span class="p">(</span><span class="n">featurize</span><span class="p">)(</span><span class="n">A_</span><span class="p">,</span> <span class="n">B_</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">ScoreMatrix</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="n">sense</span><span class="p">,</span> <span class="n">row_labels</span><span class="o">=</span><span class="n">A</span><span class="p">,</span> <span class="n">col_labels</span><span class="o">=</span><span class="n">B</span><span class="p">)</span></div>
 
 
@@ -389,11 +425,16 @@
 <span class="sd">      pairwise route* on the raw items.</span>
 <span class="sd">    - **block** — ``None`` (default) scores all pairs (dense); a blocker (name/callable)</span>
 <span class="sd">      scores only the candidate pairs into a sparse matrix, and the matcher stays sparse-aware.</span>
+<span class="sd">      They are scored by ``featurize`` when it is given, else by ``compare`` (``'ratio'``).</span>
 <span class="sd">    - **sense** — ``None`` (default) reads it off the comparator's declared polarity: a</span>
 <span class="sd">      *distance* comparator (``'dtw'``, ``'levenshtein_distance'``) is minimized, anything</span>
 <span class="sd">      else maximized. Pass ``'maximize'`` / ``'minimize'`` to override.</span>
 <span class="sd">    - **how** — the matcher objective: ``'assign'`` (optimal 1:1, the default),</span>
 <span class="sd">      ``'greedy'``, ``'stable'``, or ``'soft'`` (an optimal-transport plan; ``.plan`` is set).</span>
+<span class="sd">      With ``'cluster'``, a :class:`~equate.base.Partition` of the pooled ``A + B``.</span>
+<span class="sd">    - **threshold** — the lowest score (the highest, when minimizing) a pair may have. The</span>
+<span class="sd">      matcher solves first; weaker pairs are then dropped. ``None`` (default) keeps every</span>
+<span class="sd">      pair, except with ``'cluster'``, where it means ``0.5``.</span>
 
 <span class="sd">    Returns a ``Matching``: iterate it for ``(i, j)`` pairs, ``dict(...)`` it for a mapping,</span>
 <span class="sd">    ``.labeled_pairs()`` for ``(A[i], B[j])``; ``.scores`` holds each matched pair's score.</span>
@@ -427,23 +468,20 @@
             <span class="n">edges</span><span class="p">,</span> <span class="n">n_a</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">B</span><span class="p">),</span> <span class="n">threshold</span><span class="o">=</span><span class="n">thr</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="n">sm</span><span class="o">.</span><span class="n">sense</span>
         <span class="p">)</span>
 
+    <span class="n">plan</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">how</span> <span class="o">==</span> <span class="s2">"soft"</span><span class="p">:</span>
         <span class="n">plan</span> <span class="o">=</span> <span class="n">soft_match</span><span class="p">(</span><span class="n">sm</span><span class="p">)</span>
         <span class="c1"># harden() solves over the DENSE transport plan and knows nothing of blocking, so a</span>
         <span class="c1"># forced-partial plan can put mass on a hole; drop those (D11) as every other path does</span>
         <span class="n">pairs</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">drop_holes</span><span class="p">(</span><span class="n">harden</span><span class="p">(</span><span class="n">plan</span><span class="p">))</span>
-        <span class="k">return</span> <span class="n">Matching</span><span class="p">(</span>
-            <span class="n">pairs</span><span class="o">=</span><span class="n">pairs</span><span class="p">,</span>
-            <span class="n">scores</span><span class="o">=</span><span class="p">[</span><span class="n">sm</span><span class="o">.</span><span class="n">score_at</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">],</span>
-            <span class="n">plan</span><span class="o">=</span><span class="n">plan</span><span class="p">,</span>
-            <span class="n">row_labels</span><span class="o">=</span><span class="n">A</span><span class="p">,</span>
-            <span class="n">col_labels</span><span class="o">=</span><span class="n">B</span><span class="p">,</span>
-        <span class="p">)</span>
-
-    <span class="n">pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">resolve_matcher</span><span class="p">(</span><span class="n">how</span><span class="p">)(</span><span class="n">sm</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">resolve_matcher</span><span class="p">(</span><span class="n">how</span><span class="p">)(</span><span class="n">sm</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">threshold</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="k">if</span> <span class="n">_passes</span><span class="p">(</span><span class="n">sm</span><span class="o">.</span><span class="n">score_at</span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="p">),</span> <span class="n">threshold</span><span class="p">,</span> <span class="n">sm</span><span class="o">.</span><span class="n">sense</span><span class="p">)]</span>
     <span class="k">return</span> <span class="n">Matching</span><span class="p">(</span>
         <span class="n">pairs</span><span class="o">=</span><span class="n">pairs</span><span class="p">,</span>
         <span class="n">scores</span><span class="o">=</span><span class="p">[</span><span class="n">sm</span><span class="o">.</span><span class="n">score_at</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">],</span>
+        <span class="n">plan</span><span class="o">=</span><span class="n">plan</span><span class="p">,</span>
         <span class="n">row_labels</span><span class="o">=</span><span class="n">A</span><span class="p">,</span>
         <span class="n">col_labels</span><span class="o">=</span><span class="n">B</span><span class="p">,</span>
     <span class="p">)</span></div>
@@ -470,7 +508,9 @@
 <span class="sd">    ``'connected_components'`` (transitive closure) or ``'correlation'``. ``sense`` defaults</span>
 <span class="sd">    to the comparator's declared polarity — a *distance* comparator (e.g.</span>
 <span class="sd">    ``levenshtein_distance``) uses ``'minimize'`` so *lower* scores link, a similarity uses</span>
-<span class="sd">    ``'maximize'``.</span>
+<span class="sd">    ``'maximize'``. Records (mappings) are compared by the text of their values with a named</span>
+<span class="sd">    comparator that reads text (not the set comparators, such as ``'jaccard'``: they see the</span>
+<span class="sd">    field names); a callable ``compare`` or ``block`` gets the records themselves.</span>
 
 <span class="sd">    &gt;&gt;&gt; from equate import dedupe</span>
 <span class="sd">    &gt;&gt;&gt; dedupe(['Jon Smith', 'Jon Smyth', 'Kate Doe'], threshold=0.8).groups()</span>
@@ -480,10 +520,11 @@
     <span class="n">comp</span> <span class="o">=</span> <span class="n">resolve_comparator</span><span class="p">(</span><span class="n">compare</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">sense</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">sense</span> <span class="o">=</span> <span class="n">polarity_sense</span><span class="p">(</span><span class="n">comp</span><span class="p">)</span>
+    <span class="n">A_</span> <span class="o">=</span> <span class="n">_as_scorable</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">compare</span><span class="p">)</span>
     <span class="n">candidates</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="nb">list</span><span class="p">(</span><span class="n">resolve_blocker</span><span class="p">(</span><span class="n">block</span><span class="p">)(</span><span class="n">A</span><span class="p">))</span> <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="n">all_pairs</span><span class="p">(</span><span class="n">A</span><span class="p">))</span>
+        <span class="n">all_pairs</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="k">if</span> <span class="n">block</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_candidates</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">scorable</span><span class="o">=</span><span class="p">(</span><span class="n">A_</span><span class="p">,))</span>
     <span class="p">)</span>
-    <span class="n">scored</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">comp</span><span class="p">(</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="n">j</span><span class="p">])))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">]</span>
+    <span class="n">scored</span> <span class="o">=</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">comp</span><span class="p">(</span><span class="n">A_</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">A_</span><span class="p">[</span><span class="n">j</span><span class="p">])))</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">]</span>
     <span class="k">return</span> <span class="n">resolve_clusterer</span><span class="p">(</span><span class="n">cluster</span><span class="p">)(</span><span class="n">scored</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">threshold</span><span class="o">=</span><span class="n">threshold</span><span class="p">,</span> <span class="n">sense</span><span class="o">=</span><span class="n">sense</span><span class="p">)</span></div>
 
 
@@ -526,7 +567,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=79d558ae"></script>
+</div><script src="../../_static/documentation_options.js?v=d0952cc8"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

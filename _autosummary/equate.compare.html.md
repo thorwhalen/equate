@@ -41,7 +41,7 @@ comparators (Monge-Elkan, containment) directional until the matcher boundary (D
 
 the compare-stage strategy registry (name -> lazy factory)
 
-### equate.compare.comparison_vector(a, b, field_comparators, , missing=0.0)
+### equate.compare.comparison_vector(a, b, field_comparators, `*`, missing=0.0)
 
 Return `{field: comparator(a[field], b[field])}` for each field comparator.
 
@@ -58,19 +58,19 @@ comparator — many comparators (edit distance, ratio) raise on `None`. With
 0.75
 ```
 
-### equate.compare.direct(h, , meta=None)
+### equate.compare.direct(h, `*`, meta=None)
 
 Wrap an opaque pairwise scorer `h(a, b) -> float` into a score-matrix builder
 `build(A, B) -> ndarray`. Marked **not indexable** — usable only to re-rank a
 candidate set, never to drive an ANN/LSH index.
 
-### equate.compare.featurized(featurizer='tfidf', metric=None, , meta=None)
+### equate.compare.featurized(featurizer='tfidf', metric=None, `*`, meta=None)
 
 Build a score-matrix builder that featurizes both collections then applies a
 vector `metric` (default cosine over the two matrices). Marked **indexable** — the
 featurize-then-compare route; this is what the legacy `similarity_matrix` does.
 
-### equate.compare.fellegi_sunter(m_probs, u_probs, , eps=1e-06)
+### equate.compare.fellegi_sunter(m_probs, u_probs, `*`, eps=1e-06)
 
 Fellegi-Sunter combiner (decision register D5): sum of per-field match weights.
 
@@ -103,7 +103,7 @@ Fit Platt scaling (logistic regression on 1-D scores) -> `P(match)`.
 Requires `equate[sklearn]`. Returns a calibrator mapping a raw score to a
 probability.
 
-### equate.compare.polarity_sense(comparator, , default='maximize')
+### equate.compare.polarity_sense(comparator, `*`, default='maximize')
 
 The score `sense` a comparator’s declared polarity implies.
 
@@ -124,7 +124,7 @@ Resolve `spec` to a pairwise comparator.
 A callable passes through; a registered name (`str`) is built via its factory
 (`**config` forwarded, so an unknown option raises instead of being ignored).
 
-### equate.compare.threshold(t, , hard=True)
+### equate.compare.threshold(t, `*`, hard=True)
 
 Return a calibrator: `hard` -> boolean `score >= t`; else pass the score through.
 

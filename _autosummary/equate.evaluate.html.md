@@ -152,7 +152,7 @@ The fields as a plain dict (for tables, JSON, a dataframe row).
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-#### *classmethod* from_counts(, tp, n_pred, n_true)
+#### *classmethod* from_counts(`*`, tp, n_pred, n_true)
 
 Build from true-positive, predicted and gold counts.
 
@@ -162,7 +162,7 @@ set has recall 1.0 (there was nothing to find). Both empty is a perfect score.
 * **Return type:**
   [`Scores`](equate.evaluate.scores.html.md#equate.evaluate.scores.Scores)
 
-#### *classmethod* from_pr(precision, recall, , support=None)
+#### *classmethod* from_pr(precision, recall, `*`, support=None)
 
 Build from precision and recall; F1 is derived, so it can never disagree.
 
@@ -232,7 +232,7 @@ averaged over records.
 * **Return type:**
   [`Scores`](equate.evaluate.scores.html.md#equate.evaluate.scores.Scores)
 
-### equate.evaluate.benchmark_matcher(matcher=None, , on=('toy_names',), n_seeds=3, ratios=(0.6, 0.2, 0.2), fit=None, split='auto', ci='auto', n_boot=1000, ci_seed=0)
+### equate.evaluate.benchmark_matcher(matcher=None, `*`, on=('toy_names',), n_seeds=3, ratios=(0.6, 0.2, 0.2), fit=None, split='auto', ci='auto', n_boot=1000, ci_seed=0)
 
 Score `matcher` on unseen-entity test splits of each benchmark in `on`.
 
@@ -276,7 +276,7 @@ A percentile interval cannot show uncertainty at a 0/1 boundary: a perfect run r
 * **Return type:**
   [`BenchmarkReport`](equate.evaluate.benchmark.html.md#equate.evaluate.benchmark.BenchmarkReport)
 
-### equate.evaluate.blocking_metrics(candidate_pairs, true_pairs, , n_a, n_b=None)
+### equate.evaluate.blocking_metrics(candidate_pairs, true_pairs, `*`, n_a, n_b=None)
 
 Return `{pair_completeness, reduction_ratio, pairs_quality, n_candidates}`.
 
@@ -297,7 +297,7 @@ pairs are canonicalized to unordered `(min, max)` so orientation doesn’t matte
 (0.67, 1.0)
 ```
 
-### equate.evaluate.bootstrap_ci(pred, gold, left_entities, , level=0.95, n_boot=1000, seed=0)
+### equate.evaluate.bootstrap_ci(pred, gold, left_entities, `*`, level=0.95, n_boot=1000, seed=0)
 
 Percentile bootstrap interval of pairwise precision, recall and F1.
 
@@ -322,7 +322,7 @@ True
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### equate.evaluate.ceaf(pred_labels, true_labels, , variant='entity', matcher='optimal')
+### equate.evaluate.ceaf(pred_labels, true_labels, `*`, variant='entity', matcher='optimal')
 
 CEAF: score the best one-to-one alignment of predicted to true clusters.
 
@@ -341,7 +341,7 @@ private Hungarian.
 * **Return type:**
   [`Scores`](equate.evaluate.scores.html.md#equate.evaluate.scores.Scores)
 
-### equate.evaluate.cluster_metrics(pred_labels, true_labels, , backend='auto')
+### equate.evaluate.cluster_metrics(pred_labels, true_labels, `*`, backend='auto')
 
 B³ (the headline), CEAF-e, ARI, V-measure, homogeneity and completeness.
 
@@ -360,7 +360,7 @@ core install needs neither.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### equate.evaluate.cross_pairs_to_labels(pairs, , n_a, n_b)
+### equate.evaluate.cross_pairs_to_labels(pairs, `*`, n_a, n_b)
 
 Labels over `A + B` (B’s records offset by `n_a`) from two-table `(i, j)` pairs.
 
@@ -403,7 +403,7 @@ The default benchmark cache: a [`FileStore`](#equate.evaluate.FileStore) over [`
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### equate.evaluate.entity_split(entity_ids, , ratios=(0.6, 0.2, 0.2), seed=0)
+### equate.evaluate.entity_split(entity_ids, `*`, ratios=(0.6, 0.2, 0.2), seed=0)
 
 Split records into train / val / test by entity, never by record or pair.
 
@@ -422,7 +422,7 @@ True
 * **Return type:**
   [`Split`](equate.evaluate.split.html.md#equate.evaluate.split.Split)
 
-### equate.evaluate.fetch(key, source, , store=None, download=True, get=None)
+### equate.evaluate.fetch(key, source, `*`, store=None, download=True, get=None)
 
 The bytes of `source`, from `store` if cached, else downloaded and cached.
 
@@ -488,7 +488,7 @@ A cost `k1 + k2 * x * y` — the order-independent family GMD is defined for.
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable)
 
-### equate.evaluate.linearity(a, b, gold, , max_pairs=10000000)
+### equate.evaluate.linearity(a, b, gold, `*`, max_pairs=10000000)
 
 Best pairwise F1 of a single threshold on TF-IDF cosine similarity over `a × b`.
 
@@ -527,7 +527,7 @@ GMD equals the number of pairwise errors (false positives + false negatives).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### equate.evaluate.pairs_to_labels(pairs, , n)
+### equate.evaluate.pairs_to_labels(pairs, `*`, n)
 
 Cluster label per record `0..n-1` from the transitive closure of `pairs`.
 
@@ -543,7 +543,7 @@ mentions is a singleton.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`int`](https://docs.python.org/3/builtins/functions.html#int)]
 
-### equate.evaluate.pairwise_prf(pred_pairs, true_pairs, , self_join=False)
+### equate.evaluate.pairwise_prf(pred_pairs, true_pairs, `*`, self_join=False)
 
 Pairwise precision / recall / F1 of predicted pairs against gold pairs.
 
@@ -575,7 +575,7 @@ figure does not depend on the input order of ties. No positives → `nan`.
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### equate.evaluate.ranking_metrics(ranked, gold, , ks=(1, 5, 10))
+### equate.evaluate.ranking_metrics(ranked, gold, `*`, ks=(1, 5, 10))
 
 Recall@k, MRR and MAP for ranked candidate lists.
 
@@ -592,7 +592,7 @@ appears contributes 0.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
 
-### equate.evaluate.select_threshold(scores, y_true, , optimize='f1')
+### equate.evaluate.select_threshold(scores, y_true, `*`, optimize='f1')
 
 The score threshold (`score >= t` predicts a match) that maximises `optimize`.
 
@@ -626,7 +626,7 @@ Cost 1 per split or merge, whatever the sizes (GMD counts operations).
 * **Return type:**
   [`float`](https://docs.python.org/3/builtins/functions.html#float)
 
-### equate.evaluate.wdc_products(, corner_cases=80, unseen=100, dev_size='large', seed=0, store=None, download=True, get=None, verify=True, profile=True)
+### equate.evaluate.wdc_products(`*`, corner_cases=80, unseen=100, dev_size='large', seed=0, store=None, download=True, get=None, verify=True, profile=True)
 
 WDC Products as a two-table benchmark with its canonical train/valid/test split.
 

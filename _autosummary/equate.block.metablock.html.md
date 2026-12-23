@@ -15,7 +15,7 @@ blocking cheap and precision recovery optional (doc 02-blocking).
 
 Yield unique candidate pairs, order-preserving.
 
-### equate.block.metablock.prune_frequent(candidate_pairs, , max_degree, self_join=False)
+### equate.block.metablock.prune_frequent(candidate_pairs, `*`, max_degree, self_join=False)
 
 Drop candidate pairs touching an item that appears in more than `max_degree`
 candidates (block-filtering: over-connected items are usually uninformative).
