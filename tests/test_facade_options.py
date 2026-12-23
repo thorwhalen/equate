@@ -139,6 +139,8 @@ PEOPLE = [
     ],
 )
 def test_records_are_compared_by_their_text(compare):
+    if compare == "jaro_winkler":
+        pytest.importorskip("rapidfuzz")
     left, right = PEOPLE[:2], PEOPLE[1:]
     sm = score_matrix(left, right, compare=compare)
     text = [" ".join(v for v in r.values() if v) for r in PEOPLE]
