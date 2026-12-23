@@ -19,6 +19,7 @@ decisions realized here are documented in ``docs/research/`` — start with
 ``11-design-decisions-and-open-questions.md``.
 """
 
+import math
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Literal, Optional
@@ -82,6 +83,17 @@ Matcher = Callable[..., Iterable[tuple]]
 #: assignment problem), reusing a flat matcher as its inner extraction step. See
 #: ``equate.matching.quadratic``.
 QuadraticMatcher = Callable[..., Any]
+
+
+def _passes(score, threshold, sense: Sense) -> bool:
+    """Whether a score is good enough: a missing one (``None``) never is, one that misses
+    the threshold by a rounding error is."""
+    if score is None:
+        return False
+    # an absolute tolerance beside zero only: a tiny threshold asks for "more than none"
+    if math.isclose(score, threshold, rel_tol=1e-12, abs_tol=0 if threshold else 1e-12):
+        return True
+    return score >= threshold if sense == "maximize" else score <= threshold
 
 
 def scorematrix_matcher(fn):

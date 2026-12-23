@@ -38,7 +38,7 @@ from typing import Any, Optional
 
 from equate._dependencies import require
 from equate._vector import cosine_similarity
-from equate.base import Explanation
+from equate.base import Explanation, _passes
 from equate.compare import resolve_comparator
 from equate.facade import score_matrix
 from equate.featurize import resolve_featurizer
@@ -335,10 +335,6 @@ def _fuzzy_rows(keys_t, leftover, by_key, used, *, row_compare, how, min_row_sco
         for row in out
         if min_row_score is None or _passes(row[2], min_row_score, sm.sense)
     ]
-
-
-def _passes(score, bound, sense):
-    return score >= bound if sense == "maximize" else score <= bound
 
 
 def complete_table(
