@@ -51,10 +51,18 @@ def test_identical_texts_reach_a_threshold_of_one():
     assert not _passes(0.999999, 1.0, "maximize") and not _passes(1e-9, 0, "minimize")
     assert not _passes(None, 0.5, "maximize")
     assert _passes(-1e-17, 0, "maximize") and _passes(1e-17, 0, "minimize")
+    assert not _passes(0.0, 1e-12, "maximize")
 
 
 @pytest.mark.parametrize("how", ["assign", "greedy", "cluster"])
-def test_identical_texts_reach_a_threshold_of_one(how):
+def test_a_tiny_threshold_asks_for_some_likeness(how):
+    left, right = ["aaa bbb", "ccc ddd"], ["xxx yyy", "zzz www"]
+    found = match(left, right, featurize="tfidf", threshold=1e-12, how=how)
+    assert all(len(group) == 1 for group in found) if how == "cluster" else not list(found)
+
+
+@pytest.mark.parametrize("how", ["assign", "greedy", "cluster"])
+def test_identical_texts_are_paired_by_every_how(how):
     texts = ["blue sky", "red apple tree", "a quick brown fox", "green tea leaf cup"]
     found = match(texts, texts, featurize="tfidf", threshold=1.0, how=how)
     if how == "cluster":  # the texts of the left side, then those of the right one
